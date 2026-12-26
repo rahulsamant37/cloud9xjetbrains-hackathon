@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Crossread · Lotus scouting room</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #090e14;
+        --panel: #101821;
+        --line: #23313f;
+        --text: #eff5fa;
+        --sub: #96aabc;
+        --mint: #5aefc0;
+        --blue: #84b7ff;
+        --amber: #fac982;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+      }
+      button,
+      select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        transition:
+          background 0.16s,
+          color 0.16s,
+          border-color 0.16s;
+      }
+      select {
+        background: #131f2b;
+        border: 1px solid #314254;
+        border-radius: 7px;
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+      button:hover {
+        color: #fff;
+        background: #21303d;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: -2px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 14px;
+        letter-spacing: -0.2px;
+      }
+      b,
+      strong,
+      h1,
+      h2,
+      h3 {
+        font-weight: 650;
+      }
+      small,
+      .muted {
+        color: var(--sub);
+      }
+      small {
+        font-size: 12px;
+      }
+      .wrap {
+        width: min(1570px, 95%);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #0d141c;
+      }
+      .flex,
+      .split,
+      nav,
+      .seg,
+      .identity,
+      .brand,
+      .pair {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .split {
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 19px;
+        letter-spacing: 1px;
+        font-weight: 950;
+        font-style: italic;
+        gap: 9px;
+      }
+      header .wrap {
+        height: 66px;
+      }
+      nav {
+        height: 100%;
+        gap: 14px;
+        margin: 0 auto 0 4vw;
+      }
+      nav button {
+        height: 100%;
+        border-bottom: 2px solid transparent;
+        color: var(--sub);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 2px 12px 0;
+      }
+      nav button[aria-pressed="true"] {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .ic {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        flex: none;
+      }
+      .ghost,
+      .solid,
+      .compact {
+        border: 1px solid #30404e;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 9px 13px;
+      }
+      .ghost {
+        color: #d4e2ed;
+      }
+      .solid {
+        background: var(--mint);
+        border-color: var(--mint);
+        color: #052a22;
+      }
+      .solid:hover {
+        background: #9ff6d8;
+        color: #0a2822;
+      }
+      .mini {
+        font: 600 11px/1.35 var(--mono);
+        letter-spacing: 1.15px;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      .mint {
+        color: var(--mint);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .amber {
+        color: var(--amber);
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 7px;
+      }
+      .intro {
+        padding: 24px 0 20px;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .intro .pair {
+        margin-top: 8px;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .label {
+        font: 500 12px var(--mono);
+        color: var(--sub);
+      }
+      .rule {
+        width: 1px;
+        height: 21px;
+        background: #30404e;
+      }
+      .seg {
+        border: 1px solid #2b3947;
+        background: #0b121a;
+        padding: 3px;
+        border-radius: 8px;
+        gap: 2px;
+      }
+      .seg button,
+      .compact {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 11px;
+        border-radius: 5px;
+        color: var(--sub);
+      }
+      .seg button[aria-pressed="true"] {
+        color: var(--mint);
+        background: #15332f;
+      }
+      .controls,
+      .tools {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(228px, 20fr) minmax(390px, 49fr) minmax(316px, 31fr);
+        gap: 14px;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .pad {
+        padding: 19px;
+      }
+      .panelbar {
+        height: 58px;
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .counter {
+        border-radius: 5px;
+        font: 12px var(--mono);
+        padding: 3px 6px;
+        background: #21303f;
+        color: #c7d5e3;
+      }
+      .filter {
+        padding: 13px 14px;
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .filter select {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        font-size: 12px;
+        padding: 7px;
+      }
+      .filter select:first-child {
+        flex-basis: 100%;
+      }
+      .library {
+        display: flex;
+        flex-direction: column;
+      }
+      .rows {
+        flex: 1;
+        position: relative;
+        min-height: 365px;
+      }
+      .scroll {
+        position: absolute;
+        inset: 0;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #344352 transparent;
+        padding: 0 9px 10px;
+      }
+      .item {
+        width: 100%;
+        text-align: left;
+        gap: 10px;
+        justify-content: flex-start;
+        padding: 12px 10px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: #dfe8f2;
+        margin: 1px 0;
+      }
+      .item.selected {
+        background: #13322f;
+        border-color: #306555;
+        color: var(--mint);
+      }
+      .item .qty {
+        margin-left: auto;
+        display: grid;
+        justify-items: end;
+        gap: 6px;
+        min-width: 31px;
+        font: 600 13px var(--mono);
+      }
+      .item b,
+      .item small {
+        display: block;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .item span:nth-child(2) {
+        min-width: 0;
+      }
+      .item small {
+        margin-top: 2px;
+        font-size: 11px;
+      }
+      .sigil {
+        background: #1c2836;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        width: 35px;
+        height: 35px;
+        flex: none;
+      }
+      .sigil .ic {
+        width: 23px;
+        height: 23px;
+      }
+      .meter {
+        height: 4px;
+        border-radius: 4px;
+        display: block;
+        background: #354452;
+        overflow: hidden;
+      }
+      .meter i {
+        height: 100%;
+        display: block;
+        background: currentColor;
+        border-radius: 4px;
+      }
+      .qty .meter {
+        width: 32px;
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 13px 16px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .map {
+        background: #0b151f;
+        display: flex;
+        flex-direction: column;
+      }
+      .map .panelbar {
+        background: var(--panel);
+      }
+      .map .seg button {
+        padding: 5px 10px;
+      }
+      .terrain {
+        flex: 1;
+        position: relative;
+        display: grid;
+        align-items: center;
+        background:
+          radial-gradient(ellipse at center, #16263588, transparent 72%),
+          linear-gradient(#1c34435c 1px, transparent 1px),
+          linear-gradient(90deg, #1c34435c 1px, transparent 1px);
+        background-size:
+          auto,
+          27px 27px,
+          27px 27px;
+        min-height: 370px;
+      }
+      .plan {
+        display: block;
+        width: 100%;
+        max-height: clamp(440px, 56vh, 620px);
+        overflow: visible;
+      }
+      .plan text {
+        font-family: var(--mono);
+        font-weight: 600;
+        pointer-events: none;
+      }
+      .pin {
+        cursor: pointer;
+      }
+      .pin:hover .circle,
+      .pin:focus-visible .circle {
+        stroke: #fff;
+        stroke-width: 3;
+      }
+      .legend {
+        background: #0e1822;
+        padding: 13px 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        color: #a9bccd;
+        font-size: 12px;
+      }
+      .legend .ic {
+        width: 15px;
+      }
+      .insight {
+        display: flex;
+        flex-direction: column;
+      }
+      .insight .pad {
+        padding: 17px 19px;
+      }
+      .insight h2 {
+        font-size: 24px;
+        letter-spacing: -0.9px;
+        margin-top: 4px;
+      }
+      .score {
+        font-size: 40px;
+        letter-spacing: -1.8px;
+        line-height: 1.2;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .score span {
+        font-size: 19px;
+        letter-spacing: -0.6px;
+        color: var(--sub);
+        font-weight: 400;
+      }
+      .insight .head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .head .sigil {
+        width: 46px;
+        height: 46px;
+      }
+      .head .ic {
+        width: 30px;
+        height: 30px;
+      }
+      .kpi {
+        background: #0b131b;
+        border: 1px solid var(--line);
+        padding: 12px 14px;
+        border-radius: 8px;
+      }
+      .kpi .pair {
+        align-items: baseline;
+        margin-top: 4px;
+      }
+      .kpi select {
+        max-width: 60%;
+        font-weight: 600;
+        color: var(--mint);
+        padding: 5px 7px;
+        background: #122b2a;
+        border-color: #285047;
+      }
+      .graph {
+        padding: 0 19px 15px;
+      }
+      .graph .split {
+        align-items: baseline;
+      }
+      .barrow {
+        margin-top: 11px;
+      }
+      .barrow .meter {
+        height: 7px;
+        background: #24313e;
+        margin-top: 5px;
+      }
+      .barrow .split {
+        font-size: 13px;
+      }
+      .barrow strong {
+        font: 600 13px var(--mono);
+      }
+      .outcomes {
+        margin: 0 19px 15px;
+      }
+      .outcomes .line {
+        height: 7px;
+        display: flex;
+        overflow: hidden;
+        border-radius: 6px;
+        gap: 2px;
+        margin: 8px 0;
+      }
+      .outcomes .split {
+        font: 12px var(--mono);
+        gap: 4px;
+      }
+      @media (max-height: 820px) and (min-width: 960px) {
+        header .wrap {
+          height: 54px;
+        }
+        .intro {
+          padding: 15px 0;
+        }
+        .plan {
+          max-height: 404px;
+        }
+        .panelbar {
+          height: 50px;
+        }
+        .insight .pad {
+          padding: 12px 17px;
+        }
+        .insight .head {
+          margin-bottom: 8px;
+        }
+        .kpi {
+          padding: 9px 14px;
+        }
+        .graph {
+          padding-bottom: 11px;
+        }
+        .outcomes {
+          margin-bottom: 12px;
+        }
+        .call {
+          padding: 10px 12px !important;
+          margin-bottom: 10px !important;
+        }
+        .call p {
+          font-size: 13px !important;
+        }
+        .cta {
+          padding: 10px 15px !important;
+        }
+      }
+      .call {
+        margin: auto 18px 17px;
+        padding: 14px 15px;
+        border-left: 2px solid var(--mint);
+        background: linear-gradient(100deg, #14302e, #132329);
+        border-radius: 0 7px 7px 0;
+      }
+      .call p {
+        color: #deeee9;
+        margin: 7px 0 0;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .call small {
+        display: block;
+        margin-top: 7px;
+      }
+      .cta {
+        border-top: 1px solid var(--line);
+        display: flex;
+        padding: 13px 18px;
+        gap: 8px;
+      }
+      .cta button {
+        flex: 1;
+      }
+      .trace {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1.15fr repeat(5, 1fr);
+        align-items: stretch;
+      }
+      .trace > div,
+      .trace > button {
+        padding: 17px;
+        border-right: 1px solid var(--line);
+        text-align: left;
+      }
+      .trace > button {
+        display: block;
+        white-space: normal;
+        border-radius: 0;
+      }
+      .trace > button b {
+        font-size: 13px;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 6px 0 8px;
+      }
+      .trace > button:last-child {
+        border-right: 0;
+        background: #28241e;
+      }
+      .trace .meter {
+        margin-top: 7px;
+        height: 5px;
+        background: #2b3844;
+      }
+      .trace .mini {
+        letter-spacing: 0.45px;
+        font-size: 10px;
+      }
+      .trace strong {
+        font: 600 13px var(--mono);
+      }
+      .trace h3 {
+        margin: 8px 0 5px;
+      }
+      footer {
+        color: var(--sub);
+        padding: 18px 1px 28px;
+        font-size: 12px;
+      }
+      .action {
+        font-size: 12px;
+        color: var(--mint);
+        padding: 5px;
+        border-radius: 4px;
+      }
+      dialog {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid #35495b;
+        border-radius: 15px;
+        padding: 0;
+        width: min(680px, 94vw);
+        max-height: 88vh;
+        box-shadow: 0 18px 90px #000a;
+      }
+      dialog::backdrop {
+        background: #020910c9;
+        backdrop-filter: blur(5px);
+      }
+      dialog .panelbar {
+        position: sticky;
+        top: 0;
+        background: #101821;
+        z-index: 2;
+      }
+      dialog p,
+      .sheet p {
+        color: #c8d5df;
+        margin: 7px 0 16px;
+      }
+      dialog .pad {
+        padding: 23px;
+      }
+      dialog h3 {
+        font-size: 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 14px 0;
+        font-size: 13px;
+      }
+      th {
+        color: var(--sub);
+        font-weight: 500;
+      }
+      td,
+      th {
+        padding: 9px 5px;
+        text-align: right;
+        border-bottom: 1px solid #293845;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      .sheet {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+        gap: 16px;
+      }
+      .sheet textarea {
+        background: #0b121b;
+        border: 1px solid #344655;
+        padding: 12px;
+        resize: vertical;
+        width: 100%;
+        border-radius: 7px;
+        min-height: 90px;
+        cursor: text;
+      }
+      .sheet h2 {
+        margin: 15px 0;
+      }
+      #toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #d4fbef;
+        color: #0a2d26;
+        padding: 11px 20px;
+        border-radius: 9px;
+        box-shadow: 0 7px 30px #0006;
+        font-weight: 600;
+      }
+      @media (max-width: 1150px) {
+        .wrap {
+          width: 97%;
+        }
+        .layout {
+          gap: 9px;
+          grid-template-columns: 220px minmax(340px, 1fr) 305px;
+        }
+        .item {
+          padding: 10px 6px;
+          gap: 7px;
+          font-size: 13px;
+        }
+        .item .sigil {
+          width: 30px;
+          height: 32px;
+        }
+        .trace > div,
+        .trace > button {
+          padding: 13px;
+        }
+        .insight .pad {
+          padding: 14px;
+        }
+        .legend,
+        .panelbar {
+          padding-left: 11px;
+          padding-right: 11px;
+        }
+        nav {
+          gap: 5px;
+          margin-left: 10px;
+        }
+        nav button {
+          padding: 0 8px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1.25fr 1fr;
+        }
+        .library {
+          grid-column: 1/-1;
+        }
+        .library .panelbar {
+          height: auto;
+          padding: 10px 14px;
+        }
+        .filter {
+          padding: 10px 12px;
+        }
+        .filter select:first-child {
+          flex-basis: 45%;
+        }
+        .rows {
+          min-height: 79px;
+        }
+        .scroll {
+          display: flex;
+          gap: 6px;
+        }
+        .item {
+          width: 210px;
+          flex: none;
+        }
+        .library .foot {
+          display: none;
+        }
+        .trace {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .wrap {
+          width: 94%;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .tools {
+          gap: 5px;
+        }
+        .tools .ghost {
+          font-size: 0;
+          gap: 0;
+        }
+      }
+      @media (max-width: 720px) {
+        header .wrap {
+          flex-wrap: wrap;
+          height: auto;
+          padding-top: 12px;
+          gap: 7px;
+        }
+        .brand {
+          order: 0;
+        }
+        .tools {
+          order: 1;
+        }
+        nav {
+          order: 2;
+          width: 100%;
+          justify-content: space-between;
+          margin: 0;
+        }
+        nav button {
+          font-size: 13px;
+          height: 43px;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+        }
+        .intro {
+          padding: 18px 0 12px;
+          gap: 14px;
+        }
+        .intro .pair {
+          gap: 9px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        .controls {
+          width: 100%;
+          gap: 7px;
+          justify-content: space-between;
+        }
+        .seg button,
+        select {
+          padding: 7px 9px;
+        }
+        .seg button {
+          font-size: 12px;
+        }
+        .trace {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .terrain {
+          min-height: 0;
+        }
+        .panelbar {
+          height: 51px;
+        }
+        .legend {
+          font-size: 11px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        dialog .pad {
+          padding: 14px;
+        }
+        td,
+        th {
+          font-size: 12px;
+          padding: 6px 3px;
+        }
+        .map h2 {
+          font-size: 15px;
+        }
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --text: #101820;
+          --sub: #445260;
+          --panel: white;
+          --line: #aab5c0;
+          --mint: #00654c;
+          --blue: #124497;
+          --amber: #824a0a;
+        }
+        body,
+        .call,
+        .kpi,
+        .trace > button:last-child {
+          background: white !important;
+        }
+        .sheet p,
+        .call p,
+        .sheet textarea {
+          color: #121820;
+        }
+        header,
+        .tools,
+        .controls,
+        .cta,
+        .library,
+        footer,
+        button.action,
+        .sheet button,
+        dialog,
+        #toast,
+        .seg {
+          display: none !important;
+        }
+        .layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel,
+        .sheet article {
+          break-inside: avoid;
+        }
+        .sheet {
+          display: block;
+        }
+        .sheet article {
+          margin: 10px 0;
+        }
+        .sheet textarea {
+          background: white;
+        }
+        .printNote {
+          white-space: pre-wrap;
+        }
+        .terrain,
+        .legend {
+          background: #0e1822 !important;
+        }
+        .trace {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        * {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap split">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              fill="#5aefc0"
+              d="M1 4h16l-6 6H7v5l-6 6zm34 28H19l6-6h4v-5l6-6zM3 32l12-15 5 4-9 11zM33 4L21 19l-5-4 9-11z"
+            /></svg
+          >CROSSREAD
+        </div>
+        <nav aria-label="Workspace" id="nav"></nav>
+        <div class="tools">
+          <button class="ghost" id="method" onclick="method()" aria-label="How it works"></button
+          ><button class="ghost" id="printBtn" onclick="window.print()" aria-label="Print report"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro split" id="intro"></div>
+      <div id="app"></div>
+      <footer class="split">
+        <span
+          >VALORANT · Game Changers NA Split 2, 2026 &nbsp; / &nbsp; Official GRID feeds + Cloud9 ability
+          supplement</span
+        ><button class="action" onclick="method()">Sources &amp; limits</button>
+      </footer>
+    </main>
+    <dialog id="detail" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="scout-data">{"games":[{"att":12,"date":"2026-08-03","opponent":":3","patch":"13.02","rounds":20,"seen":658,"used":655},{"att":8,"date":"2026-08-10","opponent":"Revitalize GC","patch":"13.02","rounds":20,"seen":600,"used":598},{"att":12,"date":"2026-08-12","opponent":"Los Chudeles","patch":"13.02","rounds":19,"seen":644,"used":643},{"att":12,"date":"2026-08-17","opponent":"SEN Otters","patch":"13.02","rounds":24,"seen":762,"used":761},{"att":8,"date":"2026-09-03","opponent":"HIMMERS","patch":"13.05","rounds":20,"seen":627,"used":623}],"ops":[{"attack":true,"carriers":{"marceline":2,"yunie":3},"contacts":[[9,1],[11,1],[13,1],[15,1],[18,1],[26,1]],"frags":6,"holds":5,"home":true,"positions":[[8,1],[9,1],[26,3]],"rounds":52,"usage":[4,1,0,0,0],"wins":4},{"attack":false,"carriers":{"marceline":4,"yunie":3},"contacts":[[12,2],[15,1],[17,1],[18,2],[22,1]],"frags":7,"holds":7,"home":true,"positions":[[18,2],[20,5]],"rounds":51,"usage":[3,0,3,1,0],"wins":5},{"attack":true,"carriers":{"Elab0rate":3},"contacts":[[6,2],[14,1]],"frags":3,"holds":3,"home":false,"positions":[[8,3]],"rounds":51,"usage":[3,0,0,0,0],"wins":1},{"attack":false,"carriers":{"Elab0rate":4,"battison":2,"jid":3,"ssssss":1},"contacts":[[0,2],[1,1],[2,1],[11,1]],"frags":5,"holds":10,"home":false,"positions":[[1,1],[11,1],[18,2],[20,6]],"rounds":52,"usage":[4,1,3,2,0],"wins":2}],"signals":[{"ability":"rendezvous","agent":"chamber","any":[4,1,0,0,0],"attack":false,"base":{"plants":[6,4,8,2],"wins":3},"eligible":[12,8,0,0,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[2,0,2,1],"wins":1},"direction":90.0,"focus":30.0,"hits":[4,1,0,0,0],"median":20.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"trademark","agent":"chamber","any":[12,7,0,0,0],"attack":false,"base":{"plants":[6,4,8,2],"wins":3},"eligible":[12,8,0,0,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[5,2,7,2],"wins":2},"direction":120.0,"focus":97.0,"hits":[11,5,0,0,0],"median":-20.0,"test":{"plants":[0,0,0,0],"wins":0},"z":13}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"haunt","agent":"fade","any":[11,7,11,10,6],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,1,0],"wins":1},"direction":120.0,"focus":97.0,"hits":[1,1,1,0,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[8,4,8,5],"wins":8},"direction":45.0,"focus":100.0,"hits":[6,3,9,7,6],"median":1.0,"test":{"plants":[1,1,3,1],"wins":1},"z":13}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"prowler","agent":"fade","any":[4,6,6,0,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[2,0,3,1],"wins":1},"direction":90.0,"focus":100.0,"hits":[0,1,5,0,0],"median":5.0,"test":{"plants":[0,0,0,0],"wins":0},"z":11},{"base":{"plants":[1,2,2,2],"wins":3},"direction":120.0,"focus":89.0,"hits":[3,2,2,0,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":13}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"prowler","agent":"fade","any":[4,4,6,9,4],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[0,2,1,0],"wins":1},"direction":120.0,"focus":50.0,"hits":[0,1,0,2,1],"median":32.0,"test":{"plants":[0,1,0,0],"wins":0},"z":2},{"base":{"plants":[1,0,2,3],"wins":4},"direction":135.0,"focus":94.0,"hits":[0,0,2,4,1],"median":22.0,"test":{"plants":[0,0,1,0],"wins":0},"z":13},{"base":{"plants":[0,0,2,1],"wins":2},"direction":165.0,"focus":99.0,"hits":[1,0,1,1,0],"median":33.0,"test":{"plants":[0,0,0,0],"wins":0},"z":16},{"base":{"plants":[0,1,1,1],"wins":2},"direction":90.0,"focus":64.0,"hits":[1,1,0,1,0],"median":34.0,"test":{"plants":[0,0,0,0],"wins":0},"z":17}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"seize","agent":"fade","any":[5,4,1,2,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,2,1],"wins":1},"direction":105.0,"focus":100.0,"hits":[4,1,0,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"high-gear","agent":"neon","any":[6,0,7,0,0],"attack":false,"base":{"plants":[8,1,11,4],"wins":6},"eligible":[12,0,12,0,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[2,0,3,2],"wins":2},"direction":-150.0,"focus":57.0,"hits":[4,0,3,0,0],"median":-21.0,"test":{"plants":[0,0,0,0],"wins":0},"z":13},{"base":{"plants":[1,0,4,0],"wins":2},"direction":105.0,"focus":26.0,"hits":[2,0,3,0,0],"median":-19.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[11,7,12,5,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,3,2],"wins":3},"direction":150.0,"focus":98.0,"hits":[3,0,3,1,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3},{"base":{"plants":[2,3,5,2],"wins":4},"direction":105.0,"focus":65.0,"hits":[2,7,1,2,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":14},{"base":{"plants":[1,0,2,2],"wins":2},"direction":15.0,"focus":100.0,"hits":[2,0,3,0,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[4,2,4,10,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[1,0,1,1],"wins":1},"direction":180.0,"focus":95.0,"hits":[1,0,1,1,0],"median":22.0,"test":{"plants":[0,0,0,0],"wins":0},"z":6},{"base":{"plants":[1,1,0,1],"wins":2},"direction":75.0,"focus":68.0,"hits":[0,0,1,2,0],"median":34.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18},{"base":{"plants":[0,1,0,2],"wins":2},"direction":75.0,"focus":84.0,"hits":[1,1,0,1,0],"median":25.0,"test":{"plants":[0,0,0,0],"wins":0},"z":25}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[3,2,8,4,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[1,3,0,1],"wins":2},"direction":75.0,"focus":75.0,"hits":[1,2,1,1,0],"median":44.0,"test":{"plants":[0,0,0,0],"wins":0},"z":17}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"paranoia","agent":"omen","any":[3,1,4,1,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,0,1,1],"wins":1},"direction":30.0,"focus":98.0,"hits":[1,0,2,0,0],"median":11.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"paranoia","agent":"omen","any":[5,1,1,4,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[2,1,0,0],"wins":0},"direction":60.0,"focus":50.0,"hits":[1,0,0,2,0],"median":33.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"paranoia","agent":"omen","any":[1,2,6,5,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,0],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[0,1,1,1],"wins":3},"direction":135.0,"focus":79.0,"hits":[0,1,0,2,0],"median":51.0,"test":{"plants":[0,0,0,0],"wins":0},"z":16}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"blast-pack","agent":"raze","any":[1,3,2,3,1],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[2,1,1,1],"wins":2},"direction":75.0,"focus":91.0,"hits":[0,2,1,2,0],"median":-8.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"blast-pack","agent":"raze","any":[1,1,2,6,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[0,0,3,0],"wins":2},"direction":-180.0,"focus":86.0,"hits":[0,0,2,1,0],"median":52.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"boom-bot","agent":"raze","any":[2,0,6,2,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,0,1,2],"wins":4},"direction":105.0,"focus":95.0,"hits":[0,0,3,1,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[2,0,1,0],"wins":0},"direction":120.0,"focus":100.0,"hits":[1,0,1,1,0],"median":10.0,"test":{"plants":[0,0,0,0],"wins":0},"z":7}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"boom-bot","agent":"raze","any":[3,2,2,2,2],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[0,2,1,0],"wins":0},"direction":120.0,"focus":87.0,"hits":[0,1,1,1,1],"median":17.0,"test":{"plants":[0,1,0,0],"wins":0},"z":2}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"paint-shells","agent":"raze","any":[5,7,9,2,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[2,2,6,2],"wins":3},"direction":105.0,"focus":99.0,"hits":[2,3,6,1,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[1,1,1,1],"wins":1},"direction":105.0,"focus":100.0,"hits":[1,2,0,1,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18},{"base":{"plants":[1,0,2,0],"wins":0},"direction":45.0,"focus":97.0,"hits":[1,0,2,0,0],"median":11.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"paint-shells","agent":"raze","any":[1,0,2,2,0],"attack":false,"base":{"plants":[12,6,17,9],"wins":14},"eligible":[12,8,12,12,8],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[0,0,2,1],"wins":2},"direction":180.0,"focus":100.0,"hits":[0,0,1,2,0],"median":60.0,"test":{"plants":[0,0,0,0],"wins":0},"z":16}],"test":{"plants":[2,1,3,2],"wins":2}},{"ability":"razorvine","agent":"vyse","any":[0,0,10,10,0],"attack":false,"base":{"plants":[6,2,9,7],"wins":11},"eligible":[0,0,12,12,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[1,0,2,2],"wins":2},"direction":-180.0,"focus":60.0,"hits":[0,0,4,1,0],"median":-14.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[1,2,4,3],"wins":6},"direction":-0.0,"focus":61.0,"hits":[0,0,2,8,0],"median":-15.0,"test":{"plants":[0,0,0,0],"wins":0},"z":16},{"base":{"plants":[1,2,2,2],"wins":4},"direction":105.0,"focus":86.0,"hits":[0,0,4,3,0],"median":-9.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20},{"base":{"plants":[2,0,2,4],"wins":5},"direction":30.0,"focus":86.0,"hits":[0,0,1,7,0],"median":-11.0,"test":{"plants":[0,0,0,0],"wins":0},"z":21}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"shear","agent":"vyse","any":[0,0,12,12,0],"attack":false,"base":{"plants":[6,2,9,7],"wins":11},"eligible":[0,0,12,12,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[1,0,3,2],"wins":2},"direction":75.0,"focus":95.0,"hits":[0,0,5,1,0],"median":-18.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18},{"base":{"plants":[2,0,0,3],"wins":4},"direction":90.0,"focus":100.0,"hits":[0,0,3,2,0],"median":-14.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20},{"base":{"plants":[2,2,3,2],"wins":4},"direction":90.0,"focus":100.0,"hits":[0,0,2,7,0],"median":-14.0,"test":{"plants":[0,0,0,0],"wins":0},"z":22}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"trademark","agent":"chamber","any":[7,7,0,0,0],"attack":true,"base":{"plants":[10,3,2,5],"wins":11},"eligible":[8,12,0,0,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[3,1,0,3],"wins":3},"direction":-105.0,"focus":80.0,"hits":[3,4,0,0,0],"median":-9.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8},{"base":{"plants":[5,2,0,1],"wins":5},"direction":-180.0,"focus":84.0,"hits":[5,3,0,0,0],"median":-14.0,"test":{"plants":[0,0,0,0],"wins":0},"z":26}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"haunt","agent":"fade","any":[7,11,5,7,7],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[5,0,0,3],"wins":5},"direction":-45.0,"focus":100.0,"hits":[4,2,2,0,1],"median":1.0,"test":{"plants":[0,0,0,1],"wins":0},"z":8},{"base":{"plants":[5,0,2,5],"wins":4},"direction":-135.0,"focus":95.0,"hits":[0,7,3,2,5],"median":1.0,"test":{"plants":[1,2,2,0],"wins":3},"z":9}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"haunt","agent":"fade","any":[1,7,4,6,9],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":2},"direction":-75.0,"focus":98.0,"hits":[0,0,1,2,0],"median":58.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3},{"base":{"plants":[0,0,2,1],"wins":0},"direction":180.0,"focus":89.0,"hits":[0,1,1,1,0],"median":58.0,"test":{"plants":[0,0,0,0],"wins":0},"z":12},{"base":{"plants":[0,0,2,1],"wins":0},"direction":-165.0,"focus":94.0,"hits":[0,1,1,1,1],"median":55.0,"test":{"plants":[0,0,0,1],"wins":0},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"prowler","agent":"fade","any":[6,11,4,1,5],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[3,1,0,1],"wins":3},"direction":-105.0,"focus":84.0,"hits":[3,1,1,0,0],"median":9.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[1,2,2,2],"wins":5},"direction":-90.0,"focus":97.0,"hits":[1,4,1,1,1],"median":4.0,"test":{"plants":[1,0,0,0],"wins":1},"z":10}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"prowler","agent":"fade","any":[3,11,3,7,5],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[2,1,0,0],"wins":2},"direction":-105.0,"focus":77.0,"hits":[1,0,1,1,0],"median":21.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[1,1,1,1],"wins":2},"direction":-75.0,"focus":97.0,"hits":[0,1,0,3,1],"median":26.0,"test":{"plants":[0,0,0,1],"wins":0},"z":10},{"base":{"plants":[1,0,1,3],"wins":0},"direction":-105.0,"focus":83.0,"hits":[0,3,1,1,3],"median":19.0,"test":{"plants":[0,0,3,0],"wins":2},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"prowler","agent":"fade","any":[0,1,2,8,3],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[0,0,1,2],"wins":0},"direction":-150.0,"focus":95.0,"hits":[0,0,1,2,0],"median":57.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"seize","agent":"fade","any":[7,4,0,1,1],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[2,2,0,0],"wins":1},"direction":-60.0,"focus":100.0,"hits":[3,1,0,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"seize","agent":"fade","any":[0,7,1,4,3],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[2,1,0,0],"wins":3},"direction":-60.0,"focus":93.0,"hits":[0,2,0,1,0],"median":23.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[1,0,1,2],"wins":1},"direction":-165.0,"focus":96.0,"hits":[0,1,1,2,2],"median":28.0,"test":{"plants":[0,0,2,0],"wins":1},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"seize","agent":"fade","any":[1,1,1,3,4],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[0,2,0,1],"wins":2},"direction":-105.0,"focus":89.0,"hits":[1,1,0,1,2],"median":49.0,"test":{"plants":[0,1,0,1],"wins":1},"z":11}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"high-gear","agent":"neon","any":[5,0,2,0,0],"attack":true,"base":{"plants":[7,3,1,4],"wins":7},"eligible":[8,0,7,0,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[0,1,0,2],"wins":1},"direction":180.0,"focus":26.0,"hits":[1,0,2,0,0],"median":27.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[8,5,6,4,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[5,2,0,2],"wins":5},"direction":-75.0,"focus":100.0,"hits":[7,1,1,0,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8},{"base":{"plants":[1,0,1,4],"wins":1},"direction":-105.0,"focus":72.0,"hits":[0,1,5,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":9},{"base":{"plants":[1,1,0,1],"wins":2},"direction":-120.0,"focus":90.0,"hits":[1,2,0,0,0],"median":3.0,"test":{"plants":[0,0,0,0],"wins":0},"z":10}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[3,4,5,5,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[2,1,0,0],"wins":2},"direction":-105.0,"focus":98.0,"hits":[0,1,0,2,0],"median":25.0,"test":{"plants":[0,0,0,0],"wins":0},"z":4},{"base":{"plants":[3,0,0,0],"wins":2},"direction":-90.0,"focus":100.0,"hits":[2,0,1,0,0],"median":19.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[1,0,2,1],"wins":1},"direction":-105.0,"focus":97.0,"hits":[0,1,2,1,0],"median":21.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19},{"base":{"plants":[0,0,1,3],"wins":1},"direction":-120.0,"focus":86.0,"hits":[0,1,1,2,0],"median":28.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"dark-cover","agent":"omen","any":[2,5,5,8,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-90.0,"focus":99.0,"hits":[0,1,1,1,0],"median":54.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3},{"base":{"plants":[0,0,2,1],"wins":0},"direction":-90.0,"focus":96.0,"hits":[0,1,1,1,0],"median":82.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19},{"base":{"plants":[0,1,2,2],"wins":1},"direction":-120.0,"focus":90.0,"hits":[0,2,1,2,0],"median":58.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"paranoia","agent":"omen","any":[0,2,3,4,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[0,0,1,3],"wins":0},"direction":-150.0,"focus":97.0,"hits":[0,1,2,1,0],"median":24.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"shrouded-step","agent":"omen","any":[1,1,0,2,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[2,1,0,1],"wins":3},"direction":-75.0,"focus":66.0,"hits":[1,1,0,2,0],"median":-21.0,"test":{"plants":[0,0,0,0],"wins":0},"z":26}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"shrouded-step","agent":"omen","any":[4,2,0,6,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,0],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[2,1,0,1],"wins":2},"direction":-15.0,"focus":91.0,"hits":[3,1,0,0,0],"median":3.0,"test":{"plants":[0,0,0,0],"wins":0},"z":7}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"blast-pack","agent":"raze","any":[4,4,0,2,4],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[4,1,0,0],"wins":3},"direction":-45.0,"focus":97.0,"hits":[4,1,0,0,1],"median":3.0,"test":{"plants":[0,0,0,1],"wins":0},"z":7}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"blast-pack","agent":"raze","any":[2,6,0,3,2],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[3,0,0,0],"wins":2},"direction":-45.0,"focus":71.0,"hits":[2,1,0,0,1],"median":23.0,"test":{"plants":[1,0,0,0],"wins":0},"z":2},{"base":{"plants":[0,0,1,2],"wins":1},"direction":-150.0,"focus":99.0,"hits":[0,1,0,2,1],"median":27.0,"test":{"plants":[0,0,1,0],"wins":0},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"blast-pack","agent":"raze","any":[2,3,2,4,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":3,"spots":[{"base":{"plants":[2,0,0,1],"wins":2},"direction":-165.0,"focus":65.0,"hits":[1,1,1,0,0],"median":68.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[0,0,3,2],"wins":0},"direction":-180.0,"focus":95.0,"hits":[0,2,1,2,0],"median":62.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"boom-bot","agent":"raze","any":[2,4,0,4,0],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,0,1],"wins":2},"direction":-135.0,"focus":100.0,"hits":[0,1,0,2,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":9}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"paint-shells","agent":"raze","any":[7,4,0,3,2],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,0,1],"wins":1},"direction":-60.0,"focus":94.0,"hits":[2,1,0,0,0],"median":5.0,"test":{"plants":[0,0,0,0],"wins":0},"z":7},{"base":{"plants":[3,1,0,0],"wins":2},"direction":-60.0,"focus":100.0,"hits":[3,1,0,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"paint-shells","agent":"raze","any":[1,7,4,3,4],"attack":true,"base":{"plants":[16,6,7,10],"wins":19},"eligible":[8,12,7,12,12],"home":false,"name":"Opponents","phase":2,"spots":[{"base":{"plants":[1,0,0,3],"wins":1},"direction":-165.0,"focus":93.0,"hits":[0,1,2,1,2],"median":27.0,"test":{"plants":[0,0,2,0],"wins":1},"z":20}],"test":{"plants":[4,3,3,2],"wins":5}},{"ability":"arc-rose","agent":"vyse","any":[0,0,3,3,0],"attack":true,"base":{"plants":[6,3,5,5],"wins":8},"eligible":[0,0,7,12,0],"home":false,"name":"Opponents","phase":1,"spots":[{"base":{"plants":[1,1,1,2],"wins":1},"direction":-75.0,"focus":86.0,"hits":[0,0,3,2,0],"median":3.0,"test":{"plants":[0,0,0,0],"wins":0},"z":26}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"shear","agent":"vyse","any":[0,0,6,12,0],"attack":true,"base":{"plants":[6,3,5,5],"wins":8},"eligible":[0,0,7,12,0],"home":false,"name":"Opponents","phase":0,"spots":[{"base":{"plants":[5,3,5,4],"wins":7},"direction":-90.0,"focus":71.0,"hits":[0,0,5,12,0],"median":-21.0,"test":{"plants":[0,0,0,0],"wins":0},"z":26}],"test":{"plants":[0,0,0,0],"wins":0}},{"ability":"haunt","agent":"fade","any":[5,10,6,10,11],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":1,"spots":[{"base":{"plants":[0,0,1,3],"wins":4},"direction":120.0,"focus":100.0,"hits":[0,3,0,1,2],"median":0.0,"test":{"plants":[1,1,0,0],"wins":1},"z":2},{"base":{"plants":[8,2,5,3],"wins":11},"direction":45.0,"focus":100.0,"hits":[2,4,5,7,2],"median":1.0,"test":{"plants":[2,0,0,0],"wins":1},"z":13},{"base":{"plants":[3,0,0,0],"wins":0},"direction":60.0,"focus":100.0,"hits":[2,0,0,1,0],"median":2.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"nightfall","agent":"fade","any":[0,1,1,2,1],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":3,"spots":[{"base":{"plants":[0,0,3,0],"wins":3},"direction":150.0,"focus":100.0,"hits":[0,0,1,2,0],"median":81.0,"test":{"plants":[0,0,0,0],"wins":0},"z":16}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"prowler","agent":"fade","any":[0,2,1,4,1],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":0,"spots":[{"base":{"plants":[0,2,1,1],"wins":2},"direction":90.0,"focus":99.0,"hits":[0,1,1,2,1],"median":-27.0,"test":{"plants":[0,0,0,1],"wins":1},"z":25}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"prowler","agent":"fade","any":[6,8,3,3,10],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":1,"spots":[{"base":{"plants":[1,1,0,1],"wins":2},"direction":135.0,"focus":100.0,"hits":[2,1,0,0,1],"median":0.0,"test":{"plants":[1,0,0,0],"wins":0},"z":2},{"base":{"plants":[3,0,0,1],"wins":2},"direction":105.0,"focus":100.0,"hits":[1,2,1,0,4],"median":4.0,"test":{"plants":[0,1,1,2],"wins":3},"z":5},{"base":{"plants":[3,0,1,0],"wins":2},"direction":60.0,"focus":95.0,"hits":[0,1,2,1,0],"median":5.0,"test":{"plants":[0,0,0,0],"wins":0},"z":11},{"base":{"plants":[3,2,1,1],"wins":3},"direction":150.0,"focus":96.0,"hits":[2,3,0,2,2],"median":4.0,"test":{"plants":[2,0,0,0],"wins":1},"z":13}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"prowler","agent":"fade","any":[4,4,3,6,6],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":2,"spots":[{"base":{"plants":[3,0,0,2],"wins":3},"direction":150.0,"focus":94.0,"hits":[0,1,2,2,1],"median":28.0,"test":{"plants":[0,0,0,1],"wins":1},"z":13}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"prowler","agent":"fade","any":[0,1,2,3,2],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"leelee","phase":3,"spots":[{"base":{"plants":[0,0,1,2],"wins":3},"direction":150.0,"focus":76.0,"hits":[0,1,1,1,0],"median":70.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"high-gear","agent":"neon","any":[5,3,4,7,1],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"marceline","phase":0,"spots":[{"base":{"plants":[1,0,1,1],"wins":2},"direction":75.0,"focus":90.0,"hits":[1,0,2,0,0],"median":-16.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[1,1,0,1],"wins":1},"direction":75.0,"focus":68.0,"hits":[2,0,1,0,0],"median":-24.0,"test":{"plants":[0,0,0,0],"wins":0},"z":13},{"base":{"plants":[1,1,0,2],"wins":2},"direction":75.0,"focus":77.0,"hits":[2,0,2,0,0],"median":-25.0,"test":{"plants":[0,0,0,0],"wins":0},"z":15},{"base":{"plants":[2,1,0,1],"wins":0},"direction":105.0,"focus":98.0,"hits":[2,2,0,0,1],"median":-25.0,"test":{"plants":[1,0,0,0],"wins":0},"z":16},{"base":{"plants":[4,2,0,0],"wins":0},"direction":105.0,"focus":67.0,"hits":[3,1,0,2,1],"median":-21.0,"test":{"plants":[1,0,0,0],"wins":0},"z":17},{"base":{"plants":[1,0,2,2],"wins":4},"direction":45.0,"focus":97.0,"hits":[1,0,2,2,1],"median":-23.0,"test":{"plants":[1,0,0,0],"wins":0},"z":18},{"base":{"plants":[2,1,0,0],"wins":0},"direction":30.0,"focus":97.0,"hits":[2,1,0,0,0],"median":-25.0,"test":{"plants":[0,0,0,0],"wins":0},"z":21},{"base":{"plants":[3,2,0,0],"wins":0},"direction":90.0,"focus":100.0,"hits":[2,1,0,2,0],"median":-17.0,"test":{"plants":[0,0,0,0],"wins":0},"z":22},{"base":{"plants":[4,0,0,0],"wins":0},"direction":105.0,"focus":50.0,"hits":[2,1,0,1,1],"median":-23.0,"test":{"plants":[1,0,0,0],"wins":0},"z":24},{"base":{"plants":[2,1,1,2],"wins":3},"direction":60.0,"focus":64.0,"hits":[1,1,2,2,1],"median":-23.0,"test":{"plants":[1,0,0,0],"wins":0},"z":25}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"high-gear","agent":"neon","any":[0,5,2,3,1],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"marceline","phase":1,"spots":[{"base":{"plants":[1,0,1,1],"wins":3},"direction":135.0,"focus":100.0,"hits":[0,2,1,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5},{"base":{"plants":[2,0,1,0],"wins":2},"direction":90.0,"focus":100.0,"hits":[0,1,1,1,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":11},{"base":{"plants":[1,0,1,1],"wins":0},"direction":60.0,"focus":96.0,"hits":[0,2,0,1,0],"median":8.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"relay-bolt","agent":"neon","any":[2,4,1,2,3],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"marceline","phase":1,"spots":[{"base":{"plants":[1,0,1,1],"wins":3},"direction":105.0,"focus":100.0,"hits":[0,2,1,0,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":5}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"relay-bolt","agent":"neon","any":[3,1,2,1,1],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"marceline","phase":2,"spots":[{"base":{"plants":[1,1,0,1],"wins":3},"direction":90.0,"focus":92.0,"hits":[1,0,1,1,0],"median":26.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"dark-cover","agent":"omen","any":[6,11,7,11,11],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"gia","phase":1,"spots":[{"base":{"plants":[1,1,2,1],"wins":4},"direction":135.0,"focus":88.0,"hits":[2,0,2,1,0],"median":11.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[2,1,1,1],"wins":3},"direction":150.0,"focus":100.0,"hits":[2,1,1,1,1],"median":1.0,"test":{"plants":[0,0,0,1],"wins":1},"z":3},{"base":{"plants":[8,3,4,5],"wins":9},"direction":45.0,"focus":94.0,"hits":[2,8,3,7,2],"median":0.0,"test":{"plants":[2,0,0,0],"wins":1},"z":20},{"base":{"plants":[1,1,0,1],"wins":2},"direction":30.0,"focus":97.0,"hits":[0,1,1,1,2],"median":0.0,"test":{"plants":[2,0,0,0],"wins":1},"z":21},{"base":{"plants":[2,0,1,2],"wins":4},"direction":45.0,"focus":93.0,"hits":[1,2,0,2,1],"median":1.0,"test":{"plants":[0,1,0,0],"wins":1},"z":22}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"dark-cover","agent":"omen","any":[4,4,3,5,2],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"gia","phase":2,"spots":[{"base":{"plants":[2,1,0,1],"wins":2},"direction":30.0,"focus":80.0,"hits":[1,1,0,2,0],"median":27.0,"test":{"plants":[0,0,0,0],"wins":0},"z":17},{"base":{"plants":[2,1,0,1],"wins":1},"direction":15.0,"focus":100.0,"hits":[0,0,2,2,1],"median":26.0,"test":{"plants":[0,1,0,0],"wins":1},"z":21}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"dark-cover","agent":"omen","any":[2,4,5,9,8],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"gia","phase":3,"spots":[{"base":{"plants":[2,2,0,1],"wins":2},"direction":45.0,"focus":81.0,"hits":[0,1,1,3,1],"median":54.0,"test":{"plants":[1,0,0,0],"wins":1},"z":17},{"base":{"plants":[3,0,2,1],"wins":4},"direction":90.0,"focus":52.0,"hits":[1,0,2,3,1],"median":51.0,"test":{"plants":[0,1,0,0],"wins":0},"z":18},{"base":{"plants":[1,1,3,1],"wins":4},"direction":-15.0,"focus":69.0,"hits":[0,1,2,3,1],"median":60.0,"test":{"plants":[0,1,0,0],"wins":1},"z":21},{"base":{"plants":[1,0,0,2],"wins":2},"direction":60.0,"focus":88.0,"hits":[0,1,2,0,0],"median":51.0,"test":{"plants":[0,0,0,0],"wins":0},"z":22}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"paranoia","agent":"omen","any":[3,3,1,2,2],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"gia","phase":1,"spots":[{"base":{"plants":[2,0,1,1],"wins":0},"direction":60.0,"focus":99.0,"hits":[1,2,0,1,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"paranoia","agent":"omen","any":[0,2,3,5,4],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"gia","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":1},"direction":-15.0,"focus":90.0,"hits":[0,0,1,2,2],"median":90.0,"test":{"plants":[2,0,0,0],"wins":1},"z":18}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"poison-cloud","agent":"viper","any":[3,4,0,3,3],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"sarie","phase":0,"spots":[{"base":{"plants":[4,0,0,2],"wins":4},"direction":165.0,"focus":96.0,"hits":[2,3,0,1,1],"median":-1.0,"test":{"plants":[0,0,1,0],"wins":0},"z":13}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"poison-cloud","agent":"viper","any":[0,6,6,5,5],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"sarie","phase":1,"spots":[{"base":{"plants":[5,1,3,5],"wins":9},"direction":165.0,"focus":100.0,"hits":[0,5,4,5,5],"median":0.0,"test":{"plants":[2,2,0,1],"wins":4},"z":13}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"snake-bite","agent":"viper","any":[1,3,2,3,2],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"sarie","phase":2,"spots":[{"base":{"plants":[1,0,0,2],"wins":3},"direction":105.0,"focus":95.0,"hits":[0,1,2,0,0],"median":27.0,"test":{"plants":[0,0,0,0],"wins":0},"z":22}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"toxic-screen","agent":"viper","any":[8,12,7,12,12],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"sarie","phase":0,"spots":[{"base":{"plants":[16,6,7,10],"wins":20},"direction":0.0,"focus":100.0,"hits":[8,12,7,12,12],"median":-16.0,"test":{"plants":[4,3,3,2],"wins":7},"z":11}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"arc-rose","agent":"vyse","any":[2,5,2,5,0],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"yunie","phase":2,"spots":[{"base":{"plants":[1,0,1,1],"wins":2},"direction":90.0,"focus":36.0,"hits":[0,0,1,2,0],"median":31.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18},{"base":{"plants":[2,0,1,1],"wins":3},"direction":0.0,"focus":94.0,"hits":[1,2,0,1,0],"median":25.0,"test":{"plants":[0,0,0,0],"wins":0},"z":21}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"arc-rose","agent":"vyse","any":[3,3,2,6,4],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"yunie","phase":3,"spots":[{"base":{"plants":[4,0,1,0],"wins":2},"direction":120.0,"focus":78.0,"hits":[0,0,2,3,0],"median":69.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"razorvine","agent":"vyse","any":[6,12,7,10,11],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"yunie","phase":0,"spots":[{"base":{"plants":[6,3,0,4],"wins":6},"direction":90.0,"focus":19.0,"hits":[2,5,3,3,0],"median":-9.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[2,1,0,1],"wins":2},"direction":120.0,"focus":97.0,"hits":[3,0,0,1,6],"median":-13.0,"test":{"plants":[0,1,3,2],"wins":4},"z":13},{"base":{"plants":[7,4,3,5],"wins":10},"direction":75.0,"focus":87.0,"hits":[6,6,3,4,0],"median":-17.0,"test":{"plants":[0,0,0,0],"wins":0},"z":18},{"base":{"plants":[2,0,2,2],"wins":5},"direction":120.0,"focus":88.0,"hits":[0,2,2,2,8],"median":-7.0,"test":{"plants":[1,3,2,2],"wins":5},"z":20},{"base":{"plants":[2,2,2,2],"wins":7},"direction":90.0,"focus":97.0,"hits":[1,2,2,3,2],"median":-6.0,"test":{"plants":[2,0,0,0],"wins":1},"z":22}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"shear","agent":"vyse","any":[6,10,6,11,11],"attack":false,"base":{"plants":[16,6,7,10],"wins":20},"eligible":[8,12,7,12,12],"home":true,"name":"yunie","phase":0,"spots":[{"base":{"plants":[5,2,1,6],"wins":11},"direction":150.0,"focus":100.0,"hits":[2,8,2,2,4],"median":-20.0,"test":{"plants":[2,1,0,1],"wins":3},"z":13},{"base":{"plants":[6,1,1,1],"wins":2},"direction":135.0,"focus":96.0,"hits":[1,1,2,5,1],"median":-14.0,"test":{"plants":[1,0,0,0],"wins":1},"z":18},{"base":{"plants":[1,1,2,2],"wins":5},"direction":75.0,"focus":96.0,"hits":[2,0,2,2,3],"median":-6.0,"test":{"plants":[0,1,1,1],"wins":2},"z":20}],"test":{"plants":[4,3,3,2],"wins":7}},{"ability":"haunt","agent":"fade","any":[8,7,9,11,6],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":1,"spots":[{"base":{"plants":[2,4,1,2],"wins":6},"direction":-60.0,"focus":100.0,"hits":[2,3,2,2,2],"median":0.0,"test":{"plants":[1,0,1,0],"wins":2},"z":8},{"base":{"plants":[5,1,14,3],"wins":17},"direction":-120.0,"focus":100.0,"hits":[5,3,7,8,3],"median":1.0,"test":{"plants":[1,0,2,0],"wins":3},"z":9}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"haunt","agent":"fade","any":[4,0,4,4,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-135.0,"focus":87.0,"hits":[2,0,0,1,0],"median":59.0,"test":{"plants":[0,0,0,0],"wins":0},"z":2},{"base":{"plants":[0,0,5,0],"wins":5},"direction":-45.0,"focus":89.0,"hits":[1,0,3,1,0],"median":55.0,"test":{"plants":[0,0,0,0],"wins":0},"z":21}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"prowler","agent":"fade","any":[10,7,8,10,5],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":1,"spots":[{"base":{"plants":[2,4,0,2],"wins":5},"direction":-45.0,"focus":100.0,"hits":[2,3,1,2,1],"median":5.0,"test":{"plants":[0,1,0,0],"wins":1},"z":7},{"base":{"plants":[1,0,5,2],"wins":6},"direction":-150.0,"focus":100.0,"hits":[1,2,3,2,2],"median":7.0,"test":{"plants":[0,0,1,1],"wins":1},"z":9},{"base":{"plants":[4,1,4,2],"wins":8},"direction":-90.0,"focus":97.0,"hits":[4,1,2,4,0],"median":5.0,"test":{"plants":[0,0,0,0],"wins":0},"z":10},{"base":{"plants":[0,0,3,0],"wins":3},"direction":-90.0,"focus":90.0,"hits":[1,1,1,0,0],"median":10.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19},{"base":{"plants":[1,0,2,0],"wins":1},"direction":-120.0,"focus":99.0,"hits":[0,0,1,2,1],"median":12.0,"test":{"plants":[0,0,0,1],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"prowler","agent":"fade","any":[7,3,6,5,5],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":2,"spots":[{"base":{"plants":[2,0,3,0],"wins":5},"direction":-150.0,"focus":100.0,"hits":[2,0,1,2,1],"median":20.0,"test":{"plants":[0,0,1,0],"wins":1},"z":9},{"base":{"plants":[0,0,3,0],"wins":2},"direction":-120.0,"focus":80.0,"hits":[0,0,2,1,0],"median":23.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19},{"base":{"plants":[0,1,6,1],"wins":5},"direction":-135.0,"focus":88.0,"hits":[1,2,4,1,2],"median":24.0,"test":{"plants":[0,0,2,0],"wins":2},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"seize","agent":"fade","any":[2,2,1,0,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":1,"spots":[{"base":{"plants":[1,1,0,2],"wins":2},"direction":-45.0,"focus":100.0,"hits":[1,2,1,0,0],"median":2.0,"test":{"plants":[0,0,0,0],"wins":0},"z":7}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"seize","agent":"fade","any":[3,1,3,3,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":2,"spots":[{"base":{"plants":[0,0,4,1],"wins":2},"direction":-135.0,"focus":88.0,"hits":[1,0,2,2,1],"median":31.0,"test":{"plants":[0,0,1,0],"wins":1},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"seize","agent":"fade","any":[3,0,4,3,0],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"leelee","phase":3,"spots":[{"base":{"plants":[4,0,0,0],"wins":4},"direction":-90.0,"focus":100.0,"hits":[0,0,2,2,0],"median":52.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"fast-lane","agent":"neon","any":[4,1,2,2,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":1,"spots":[{"base":{"plants":[1,1,1,1],"wins":3},"direction":-45.0,"focus":100.0,"hits":[1,0,2,1,4],"median":1.0,"test":{"plants":[1,1,1,1],"wins":3},"z":8}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"fast-lane","agent":"neon","any":[1,0,2,2,0],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":2,"spots":[{"base":{"plants":[1,0,2,1],"wins":2},"direction":-180.0,"focus":97.0,"hits":[0,0,2,2,0],"median":23.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"high-gear","agent":"neon","any":[3,2,4,5,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":0,"spots":[{"base":{"plants":[1,1,1,1],"wins":3},"direction":-105.0,"focus":89.0,"hits":[1,1,2,0,2],"median":-25.0,"test":{"plants":[1,0,1,0],"wins":2},"z":8},{"base":{"plants":[4,1,4,2],"wins":8},"direction":-165.0,"focus":88.0,"hits":[2,1,3,5,1],"median":-26.0,"test":{"plants":[1,0,0,0],"wins":1},"z":26}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"high-gear","agent":"neon","any":[7,6,1,3,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":1,"spots":[{"base":{"plants":[2,3,0,1],"wins":4},"direction":-90.0,"focus":100.0,"hits":[2,3,0,1,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":7},{"base":{"plants":[0,0,2,1],"wins":2},"direction":-105.0,"focus":99.0,"hits":[1,1,0,1,0],"median":2.0,"test":{"plants":[0,0,0,0],"wins":0},"z":9}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"high-gear","agent":"neon","any":[4,1,3,1,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":2,"spots":[{"base":{"plants":[0,0,3,0],"wins":3},"direction":-120.0,"focus":90.0,"hits":[1,0,2,0,0],"median":32.0,"test":{"plants":[0,0,0,0],"wins":0},"z":21}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"high-gear","agent":"neon","any":[5,0,4,5,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-135.0,"focus":89.0,"hits":[0,0,1,2,1],"median":63.0,"test":{"plants":[1,0,0,0],"wins":1},"z":2}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"relay-bolt","agent":"neon","any":[6,5,3,3,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":1,"spots":[{"base":{"plants":[2,3,0,1],"wins":4},"direction":-60.0,"focus":100.0,"hits":[2,3,0,1,0],"median":0.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8},{"base":{"plants":[0,0,2,1],"wins":2},"direction":-135.0,"focus":94.0,"hits":[1,1,0,1,0],"median":8.0,"test":{"plants":[0,0,0,0],"wins":0},"z":9},{"base":{"plants":[0,1,0,2],"wins":1},"direction":-45.0,"focus":92.0,"hits":[1,1,0,1,0],"median":10.0,"test":{"plants":[0,0,0,0],"wins":0},"z":11}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"relay-bolt","agent":"neon","any":[3,2,3,4,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":2,"spots":[{"base":{"plants":[0,0,4,1],"wins":2},"direction":-135.0,"focus":99.0,"hits":[1,0,2,2,2],"median":29.0,"test":{"plants":[0,0,2,0],"wins":2},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"relay-bolt","agent":"neon","any":[1,0,4,1,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"marceline","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-105.0,"focus":100.0,"hits":[1,0,1,1,0],"median":60.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"dark-cover","agent":"omen","any":[10,8,9,10,8],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":1,"spots":[{"base":{"plants":[4,4,0,3],"wins":7},"direction":-75.0,"focus":82.0,"hits":[3,3,2,3,3],"median":0.0,"test":{"plants":[1,1,0,1],"wins":2},"z":8},{"base":{"plants":[2,1,9,2],"wins":11},"direction":-120.0,"focus":91.0,"hits":[2,4,3,5,3],"median":0.0,"test":{"plants":[1,0,1,1],"wins":2},"z":9},{"base":{"plants":[0,1,0,2],"wins":1},"direction":-90.0,"focus":100.0,"hits":[1,1,0,1,0],"median":7.0,"test":{"plants":[0,0,0,0],"wins":0},"z":10},{"base":{"plants":[0,0,7,0],"wins":5},"direction":-105.0,"focus":96.0,"hits":[3,1,2,1,2],"median":10.0,"test":{"plants":[0,0,1,1],"wins":1},"z":19},{"base":{"plants":[0,0,3,0],"wins":3},"direction":-105.0,"focus":97.0,"hits":[1,1,1,0,1],"median":12.0,"test":{"plants":[0,0,1,0],"wins":1},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"dark-cover","agent":"omen","any":[7,5,10,7,5],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":2,"spots":[{"base":{"plants":[3,0,0,1],"wins":3},"direction":-105.0,"focus":100.0,"hits":[2,1,0,1,1],"median":20.0,"test":{"plants":[1,0,0,0],"wins":1},"z":3},{"base":{"plants":[3,0,0,0],"wins":3},"direction":-75.0,"focus":100.0,"hits":[1,0,2,0,0],"median":32.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8},{"base":{"plants":[2,1,3,1],"wins":5},"direction":-120.0,"focus":97.0,"hits":[2,1,2,2,1],"median":28.0,"test":{"plants":[0,0,1,0],"wins":1},"z":19},{"base":{"plants":[0,0,6,2],"wins":4},"direction":-120.0,"focus":93.0,"hits":[1,1,4,2,0],"median":24.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"dark-cover","agent":"omen","any":[5,3,6,8,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-105.0,"focus":96.0,"hits":[0,0,1,2,0],"median":53.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3},{"base":{"plants":[0,1,5,0],"wins":5},"direction":-90.0,"focus":93.0,"hits":[1,1,2,2,0],"median":45.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"paranoia","agent":"omen","any":[5,3,4,4,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":2,"spots":[{"base":{"plants":[0,0,6,1],"wins":4},"direction":-135.0,"focus":100.0,"hits":[1,0,4,2,0],"median":28.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"paranoia","agent":"omen","any":[1,1,5,4,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":3,"spots":[{"base":{"plants":[3,0,0,0],"wins":3},"direction":-90.0,"focus":100.0,"hits":[1,0,1,1,0],"median":51.0,"test":{"plants":[0,0,0,0],"wins":0},"z":3},{"base":{"plants":[0,0,2,1],"wins":2},"direction":-135.0,"focus":100.0,"hits":[0,0,2,1,0],"median":48.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"shrouded-step","agent":"omen","any":[7,5,7,7,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":1,"spots":[{"base":{"plants":[2,4,0,2],"wins":5},"direction":-15.0,"focus":100.0,"hits":[2,3,1,2,2],"median":2.0,"test":{"plants":[0,1,0,1],"wins":1},"z":7},{"base":{"plants":[0,0,4,2],"wins":2},"direction":180.0,"focus":100.0,"hits":[0,0,3,3,1],"median":2.0,"test":{"plants":[0,0,1,0],"wins":1},"z":9},{"base":{"plants":[2,0,3,0],"wins":5},"direction":180.0,"focus":100.0,"hits":[3,0,1,1,0],"median":2.0,"test":{"plants":[0,0,0,0],"wins":0},"z":19},{"base":{"plants":[2,0,5,0],"wins":7},"direction":-150.0,"focus":100.0,"hits":[2,2,2,1,0],"median":2.0,"test":{"plants":[0,0,0,0],"wins":0},"z":26}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"shrouded-step","agent":"omen","any":[1,3,3,2,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"gia","phase":2,"spots":[{"base":{"plants":[0,0,5,1],"wins":3},"direction":-165.0,"focus":99.0,"hits":[1,1,2,2,3],"median":28.0,"test":{"plants":[0,0,3,0],"wins":3},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"poison-cloud","agent":"viper","any":[2,2,0,0,1],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"sarie","phase":1,"spots":[{"base":{"plants":[0,1,2,0],"wins":2},"direction":-45.0,"focus":100.0,"hits":[1,2,0,0,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"poison-cloud","agent":"viper","any":[4,3,2,2,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"sarie","phase":2,"spots":[{"base":{"plants":[3,1,0,0],"wins":4},"direction":-90.0,"focus":100.0,"hits":[2,1,0,1,1],"median":19.0,"test":{"plants":[1,0,0,0],"wins":1},"z":5},{"base":{"plants":[0,0,3,0],"wins":3},"direction":-15.0,"focus":98.0,"hits":[2,0,1,0,1],"median":17.0,"test":{"plants":[0,0,1,0],"wins":1},"z":22}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"snake-bite","agent":"viper","any":[3,3,2,2,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"sarie","phase":1,"spots":[{"base":{"plants":[2,4,0,2],"wins":5},"direction":-45.0,"focus":100.0,"hits":[2,3,1,2,0],"median":1.0,"test":{"plants":[0,0,0,0],"wins":0},"z":8}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"snake-bite","agent":"viper","any":[2,0,3,3,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"sarie","phase":2,"spots":[{"base":{"plants":[0,0,3,1],"wins":2},"direction":-150.0,"focus":97.0,"hits":[0,0,2,2,1],"median":30.0,"test":{"plants":[0,0,1,0],"wins":1},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"toxic-screen","agent":"viper","any":[12,8,12,12,8],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"sarie","phase":0,"spots":[{"base":{"plants":[12,6,17,9],"wins":30},"direction":-75.0,"focus":100.0,"hits":[12,8,12,12,8],"median":-19.0,"test":{"plants":[2,1,3,2],"wins":6},"z":8}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"arc-rose","agent":"vyse","any":[3,2,3,2,1],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":1,"spots":[{"base":{"plants":[0,1,1,2],"wins":2},"direction":-120.0,"focus":98.0,"hits":[1,1,1,1,0],"median":6.0,"test":{"plants":[0,0,0,0],"wins":0},"z":10}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"arc-rose","agent":"vyse","any":[4,0,4,4,3],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":2,"spots":[{"base":{"plants":[1,0,3,1],"wins":4},"direction":-105.0,"focus":95.0,"hits":[1,0,2,2,1],"median":24.0,"test":{"plants":[1,0,0,0],"wins":1},"z":26}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"arc-rose","agent":"vyse","any":[1,1,5,4,2],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":3,"spots":[{"base":{"plants":[0,3,0,0],"wins":2},"direction":-75.0,"focus":90.0,"hits":[0,1,0,2,0],"median":64.0,"test":{"plants":[0,0,0,0],"wins":0},"z":11}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"razorvine","agent":"vyse","any":[1,1,2,2,1],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":0,"spots":[{"base":{"plants":[1,2,1,2],"wins":3},"direction":-90.0,"focus":92.0,"hits":[1,1,2,2,1],"median":-18.0,"test":{"plants":[0,0,1,0],"wins":1},"z":26}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"razorvine","agent":"vyse","any":[6,3,4,2,4],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":2,"spots":[{"base":{"plants":[1,0,3,0],"wins":4},"direction":-135.0,"focus":66.0,"hits":[2,0,1,1,0],"median":30.0,"test":{"plants":[0,0,0,0],"wins":0},"z":12},{"base":{"plants":[0,0,4,1],"wins":3},"direction":-120.0,"focus":79.0,"hits":[1,0,3,1,0],"median":29.0,"test":{"plants":[0,0,0,0],"wins":0},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"razorvine","agent":"vyse","any":[3,1,2,4,1],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":3,"spots":[{"base":{"plants":[0,0,3,0],"wins":3},"direction":-90.0,"focus":94.0,"hits":[1,0,1,1,1],"median":52.0,"test":{"plants":[0,0,1,0],"wins":1},"z":20}],"test":{"plants":[2,1,3,2],"wins":6}},{"ability":"shear","agent":"vyse","any":[11,7,11,9,8],"attack":true,"base":{"plants":[12,6,17,9],"wins":30},"eligible":[12,8,12,12,8],"home":true,"name":"yunie","phase":0,"spots":[{"base":{"plants":[5,0,4,2],"wins":9},"direction":-45.0,"focus":95.0,"hits":[2,4,3,2,1],"median":-15.0,"test":{"plants":[1,0,0,0],"wins":1},"z":8},{"base":{"plants":[9,6,10,3],"wins":21},"direction":165.0,"focus":77.0,"hits":[9,4,9,6,8],"median":-20.0,"test":{"plants":[2,1,3,2],"wins":6},"z":26}],"test":{"plants":[2,1,3,2],"wins":6}}],"zones":[["A Top",93.0,50.0],["A Drop",95.0,61.0],["A Site",77.0,56.0],["A Tree",61.0,56.0],["A Door",56.0,52.0],["A Main",53.0,42.0],["A Rubble",44.0,49.0],["A Root",44.0,33.0],["A Lobby",27.0,29.0],["C Lobby",14.0,-16.0],["B Pillars",36.0,7.0],["B Main",49.0,0.0],["C Door",48.0,-18.0],["B Site",64.0,7.0],["A Link",60.0,21.0],["B Upper",77.0,15.0],["C Waterfall",67.0,-20.0],["C Link",75.0,-14.0],["A Stairs",83.0,39.0],["C Mound",39.0,-16.0],["C Main",53.0,-31.0],["C Bend",57.0,-53.0],["C Site",67.0,-43.0],["C Hall",79.0,-43.0],["C Gravel",89.0,-18.0],["Defender Spawn",97.0,17.0],["Attacker Spawn",14.0,8.0]]}</script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const D = JSON.parse($("scout-data").textContent),
+        G = D.games,
+        Z = D.zones;
+      const sum = (a) => a.reduce((x, y) => x + y, 0),
+        before = (a) => sum(a.slice(0, -1)),
+        last = (a) => a[a.length - 1];
+      const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—"),
+        cap = (s) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const icons = {
+        utility: "M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5",
+        op: "M2 12h6m8 0h6M12 2v6m0 8v6M12 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16",
+        prep: "M6 3h12v18l-6-4-6 4z",
+        print: "M6 8V3h12v5m-12 9H3V8h18v9h-3M6 14h12v7H6zM6 11h1",
+        info: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 11v5m0-9v.5",
+        plus: "M4 12h16M12 4v16",
+        done: "M4 13l5 5L20 6",
+        close: "M5 5l14 14M19 5L5 19",
+        chart: "M4 20V10m5 10V4m6 16v-7m5 7V7",
+        arrow: "M3 12h18m-7-7 7 7-7 7",
+        map: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16",
+        fade: "M2 10l4-5 6 3 6-3 4 5-4 7-6 4-6-4zM6 11l4 3m8-3-4 3M12 8v3",
+        omen: "M3 13L7 5l5-3 5 3 4 8-3 7-6 2-6-2zM7 11l2 6m3-7v8m5-7-2 6",
+        neon: "M14 2L4 14h7l-1 8 10-13h-7z",
+        vyse: "M3 4l9 6 9-6-3 12-6 6-6-6zM6 11l6 4 6-4m-6 4v6",
+        viper: "M2 6l10-3 10 3-3 10-7 5-7-5zM6 9l4 2m8-2-4 2M9 18l3-5 3 5",
+        aim: "M4 19L18 5M5 5h13v13",
+        note: "M13 3L5 13h6l-1 8 9-12h-7z",
+      };
+      const ic = (k) =>
+        '<svg aria-hidden="true" class="ic" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        (icons[k] || icons.utility) +
+        '"/></svg>';
+      const badge = (a) =>
+        '<span class="sigil" style="color:' +
+        ({ fade: "#c2a6ff", neon: "#80c5fb", vyse: "#fcabdb", viper: "#88e6a3", omen: "#92abfc" }[a] ||
+          "#5aefc0") +
+        '">' +
+        ic(a) +
+        "</span>";
+      const btn = (t, fn, on) =>
+        '<button aria-pressed="' + !!on + '" onclick="' + fn + '">' + t + "</button>";
+      const bar = (n, d, col = "mint") =>
+        '<span class="meter ' + col + '"><i style="width:' + (d ? (n / d) * 100 : 0) + '%"></i></span>';
+      const options = (a, v) =>
+        a
+          .map(
+            ([k, n]) =>
+              '<option value="' + esc(k) + '" ' + (v === k ? "selected" : "") + ">" + esc(n) + "</option>",
+          )
+          .join("");
+      const phases = ["Buy phase", "Opening · 0–15s", "Mid · 15–40s", "Late · 40s+"];
+      const cohort = () => (home ? "Cloud9 GC" : "Opponent pool"),
+        side = () => (attack ? "Attack" : "Defense");
+      let home = true,
+        attack = true,
+        mode = 0,
+        phase = 1,
+        agent = "",
+        picked = -1,
+        zone = -1,
+        layer = 0,
+        hold = false,
+        opView = 0,
+        notes = [];
+      const storeKey = "crossread.lotus.v1";
+      try {
+        const a = JSON.parse(localStorage.getItem(storeKey));
+        if (Array.isArray(a))
+          notes = a.filter(
+            (v) => typeof v?.title === "string" && typeof v?.note === "string" && typeof v?.key === "string",
+          );
+      } catch {}
+      let timer;
+      function toast(t) {
+        $("toast").textContent = t;
+        $("toast").hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").hidden = true), 2400);
+      }
+      function save() {
+        try {
+          localStorage.setItem(storeKey, JSON.stringify(notes));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      $("method").innerHTML = ic("info") + "How it works";
+      $("printBtn").innerHTML = ic("print") + "Print";
+      function modal(title, body) {
+        const box = $("detail");
+        box.innerHTML =
+          '<div class="panelbar"><h2 id="modalTitle">' +
+          title +
+          '</h2><button class="compact" onclick="$(\'detail\').close()" aria-label="Close">' +
+          ic("close") +
+          '</button></div><div class="pad">' +
+          body +
+          "</div>";
+        if (!box.open) box.showModal();
+        box.scrollTop = 0;
+      }
+      function method() {
+        modal(
+          "How to read Crossread",
+          `<h3>Start with the read</h3>
+ <p>Choose a side, timing window and player. Select a cast origin on the Lotus schematic. Switch to Plants to see how those rounds ended. Opponents are pooled by agent across the five matches, never treated as one team.</p>
+ <h3>Four Swiss maps, then a playoff check</h3><p>The first four matches define the shortlist. Only origins seen in at least three distinct rounds across two or more Swiss matches qualify. The final map tests the same locations on a newer patch. A dash means no eligible rounds.</p>
+ <table><thead><tr><th>Opponent</th><th>Patch</th><th>Rounds</th><th>Usable casts</th></tr></thead><tbody>${G.map((g) => "<tr><td>" + esc(g.opponent) + "</td><td>" + g.patch + "</td><td>" + g.rounds + "</td><td>" + g.used + " / " + g.seen + "</td></tr>").join("")}</tbody></table>
+ <h3>What a marker means</h3><p>The C++ engine joins official GRID casts to the Cloud9 supplement and keeps only quality “ok”. A marker is the nearest named landmark to the caster. Arrows show average horizontal facing where consistent. Neither identifies the landing spot. This original schematic is approximate.</p>
+ <h3>What counts as a round?</h3><p>Denominators include every round on that side with the selected player and agent present, including rounds without a cast. Recasts at one origin count once. A round may touch several origins. Seconds start at barrier drop. Plants are grouped by site using planter position, including a separate no-plant outcome. Late casts may occur after the plant.</p>
+ <h3>Limits</h3><p>These are associations in a small historical sample. A player’s position may be hidden from opponents. Verify observable cues in VOD. No claim of causation, win probability or live assistance. Notes stay in this browser when storage is available.</p>`,
+        );
+      }
+      const coords = (z) => [(Z[z][2] + 64) * 4.5, (112 - Z[z][1]) * 4.5];
+      const sites = [2, 13, 22];
+      const colors = ["#efad81", "#b9a5ff", "#5aefc0", "#9aafc2"];
+      function terrain() {
+        const paths = [
+          "M66 116H124V136H158V108H198V83H255V66H298V40H362V48H425V83H471V65H510V39H583V118H552V98H503V120H464V152H421V125H379V138H341V109H274V127H229V157H182V170H128V149H104V164H66Z",
+          "M36 154H110V174H149V208H180V237H152V270H194V286H178V322H134V300H112V268H83V280H39V241H22V180H36Z",
+          "M166 160H213V122H256V147H298V186H265V207H220V248H183V217H166Z",
+          "M263 171H306V155H345V125H389V174H422V218H372V240H345V268H327V311H267V273H280V240H250V194H263Z",
+          "M412 171H451V133H482V90H518V110H569V95H589V185H567V241H533V283H489V306H433V276H401V242H372V198H412Z",
+          "M143 315H176V292H212V254H241V309H273V281H309V321H364V359H331V395H276V377H245V415H184V392H143Z",
+          "M351 306H392V274H423V305H474V276H514V327H473V349H463V395H427V417H384V392H347V366H317V341H351Z",
+          "M179 392H220V378H277V403H333V393H386V411H427V442H386V461H353V480H267V464H219V474H166V430H179Z",
+        ];
+        const t = paths.map((d) => '<path d="' + d + '"/>').join("");
+        let labels = [
+          [342, 76, "DEF SPAWN"],
+          [317, 456, "ATK SPAWN"],
+          [227, 106, "Gravel"],
+          [151, 246, "C Main"],
+          [220, 335, "Mound"],
+          [320, 350, "Pillars"],
+          [290, 288, "B Main"],
+          [477, 269, "A Main"],
+          [464, 314, "Root"],
+          [545, 229, "Tree"],
+          [380, 188, "Link"],
+          [206, 203, "Falls"],
+          [460, 121, "Stairs"],
+          [95, 133, "Hall"],
+        ];
+        return `<defs>
+ <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="#576f80" stroke-width="2" opacity=".5"/></pattern>
+ <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#7192a4" opacity=".2"/></pattern>
+ <radialGradient id="halo"><stop stop-color="#54ffcb" stop-opacity=".57"/><stop offset=".48" stop-color="#32f7bf" stop-opacity=".28"/><stop offset="1" stop-color="#22b89d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fade"><stop stop-color="#62ffd0" stop-opacity=".4"/><stop offset="1" stop-color="#62ffd0" stop-opacity=".02"/></linearGradient>
+ </defs>
+ <g stroke="#435a6c" fill="none" opacity=".65"><path d="M16 48V18H46M572 18H602V48M16 466V496H46M572 496H602V466"/>
+ ${Array.from({ length: 22 }, (_, i) => '<path d="M' + (51 + i * 24) + " 18v" + (i % 5 ? 3 : 7) + '"/>').join("")}</g>
+ <g fill="#07111c" stroke="#07111c" stroke-width="9" transform="translate(0 6)">${t}</g>
+ <g fill="#253b4b" stroke="#728999" stroke-width="3" stroke-linejoin="round">${t}</g>
+ <g fill="#253b4b">${t}</g>
+ <g fill="url(#grid)">${t}</g>
+ <g stroke="#536c7f" stroke-width="1.3" fill="#101d29">
+ <path d="M38 192H65V223H38ZM90 171H116V190H90ZM83 231H119V258H97V248H83ZM136 280H157V300H136ZM191 353H251V369H191Z"/>
+ <path d="M266 98H307V116H266ZM300 176H328V188H300ZM268 209H287V222H268ZM345 152H365V177H345ZM295 318H314V330H295ZM364 355H386V373H364Z"/>
+ <path d="M455 164H495V185H455ZM514 123H535V143H514ZM515 186H555V204H515ZM500 251H512V265H500ZM427 306H443V333H427ZM384 217H402V231H384ZM360 80H394V94H360Z"/>
+ </g>
+ <g fill="#101d29" stroke="#587487" stroke-width="1.3">
+ <path d="M180 86h28v16h-14v24h-14zM207 145h24v33h-24zM148 182h24v16h-24zM72 265h12v22H72zM188 314h20v13h-20zM227 276h17v29h-17zM293 249h10v22h-10zM337 283h63v14h-63zM388 257h17v25h-17zM415 199h53v16h-53zM407 143h19v22h-19zM489 152h17v53h-17zM473 271h14v33h-14zM426 356h17v25h-17zM237 406h34v18h-34zM344 391h18v26h-18z"/>
+ </g><g fill="url(#stripe)" stroke="#5d7787"><path d="M150 128h30v33h-30zM256 147h27v19h-27zM419 99h32v23h-32zM257 292h22v28h-22zM323 231h23v15h-23zM450 364h-30v13h30z"/></g>
+ <g stroke="#86a3b4" opacity=".72" fill="none"><circle cx="210" cy="284" r="13"/><path d="M198 294l24-20"/><circle cx="522" cy="249" r="12"/><path d="M512 239l20 20"/></g>
+ ${labels.map(([x, y, n]) => '<text text-anchor="middle" fill="#9db2c2" font-size="11" x="' + x + '" y="' + y + '">' + n + "</text>").join("")}
+ ${sites
+   .map((z, i) => {
+     const [x, y] = coords(z);
+     return `<g transform="translate(${x} ${y})"><path d="M-23 -20H14L23 -11V20H-23Z" fill="#1b2c3b" stroke="#91aabc" stroke-dasharray="4 3"/><text y="7" font-size="22" fill="#e0edf6" text-anchor="middle">${"ABC"[i]}</text></g>`;
+   })
+   .join("")}
+ `;
+      }
+      function pin(z, n, active, fn, angle, scale = 1) {
+        const [x, y] = coords(z),
+          name = Z[z][0],
+          color = active ? "#5aefc0" : "#98bfff";
+        const r = active ? 19 : 14,
+          w = Math.max(85, 18 + name.length * 7.9);
+        const dy = y > 402 ? -47 : 44,
+          dx = Math.max(-x + w / 2 + 7, Math.min(611 - w / 2 - x, 0));
+        const interact = fn
+          ? `class="pin" tabindex="0" role="button" aria-label="${name}, ${n}" onclick="${fn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${fn}}"`
+          : "";
+        return `<g ${interact} transform="translate(${x} ${y})"><title>${name} · ${n}</title>
+ ${active ? `<circle style="pointer-events:none" r="${49 + 28 * scale}" fill="url(#halo)"/><circle style="pointer-events:none" r="30" stroke="#5aefc0" fill="none" opacity=".65" stroke-dasharray="3 4"/>` : ""}
+ ${angle != null ? `<g transform="rotate(${angle})" style="pointer-events:none"><path d="M5 0L115 -23L115 23Z" fill="url(#fade)"/><path d="M22 0H97M89 -6L97 0L89 6" fill="none" stroke="#65f6c9" stroke-width="2"/></g>` : ""}
+ ${fn ? '<rect x="-17" y="-33" width="34" height="66" fill="transparent"/>' : ""}
+ <circle class="circle" r="${r}" fill="${active ? color : "#14283c"}" stroke="${active ? "#d2fff3" : color}" stroke-width="1.6"/>
+ <text y="5.5" text-anchor="middle" fill="${active ? "#0d2824" : color}" font-size="${active ? 17 : 14}">${n}</text>
+ ${active || fn ? `<rect x="${dx - w / 2}" y="${dy - 12}" width="${w}" height="24" rx="5" fill="#0c1922" stroke="${color}" stroke-opacity=".67"/><text x="${dx}" y="${dy + 4}" text-anchor="middle" fill="${color}" font-size="13">${name}</text>` : ""}</g>`;
+      }
+      function mapPanel(title, choices, marks, legend, hint) {
+        return `<section class="panel map"><div class="panelbar"><h2 class="flex">${ic("map")}${title}</h2><div class="seg">${choices}</div></div>
+ <div class="terrain"><svg class="plan" viewBox="0 0 618 514" aria-label="Lotus schematic. Defenders at top.">${terrain()}${marks}</svg></div>
+ <div class="legend"><span><i class="dot mint"></i>${legend}</span><span>${hint}</span></div></section>`;
+      }
+      function plantMap(s) {
+        const p = (hold ? s.test : s.base).plants,
+          [x, y] = coords(s.z);
+        return (
+          sites
+            .map((z, i) => {
+              const [a, b] = coords(z);
+              return p[i] && s.z !== z
+                ? `<path d="M${x} ${y} Q${(x + a) / 2 + 20} ${(y + b) / 2 - 50} ${a} ${b}" stroke="${colors[i]}" stroke-width="${1 + Math.sqrt(p[i])}" stroke-dasharray="7 6" opacity=".85" fill="none"/>`
+                : "";
+            })
+            .join("") +
+          `<circle cx="${x}" cy="${y}" r="8" stroke="#a5ffdf" fill="#15886c" stroke-width="3"/>` +
+          sites
+            .map((z, i) => {
+              const [a, b] = coords(z);
+              return `<g transform="translate(${a} ${b})"><circle r="${23 + 2 * Math.sqrt(p[i])}" stroke="${colors[i]}" stroke-width="2" fill="#101b26"/><text text-anchor="middle" fill="${colors[i]}" y="5" font-size="15">${"ABC"[i]} ${p[i]}</text></g>`;
+            })
+            .join("")
+        );
+      }
+      function row(label, n, d, c = "mint") {
+        return `<div class="barrow"><div class="split"><span>${label}</span><strong class="${c}">${d ? n + " / " + d + " · " : ""}${pct(n, d)}</strong></div>${bar(n, d, c)}</div>`;
+      }
+      function bestSpot(q) {
+        return [...q.spots].sort((a, b) => before(b.hits) - before(a.hits))[0];
+      }
+      function setMode(m) {
+        mode = m;
+        render();
+      }
+      function reset() {
+        agent = "";
+        picked = zone = -1;
+        layer = 0;
+        hold = false;
+        render();
+      }
+      function selectProfile(i) {
+        picked = i;
+        zone = -1;
+        layer = 0;
+        render(true);
+      }
+      function setSpot(z) {
+        zone = z;
+        render(true);
+      }
+      const qNow = () => D.signals[picked],
+        sNow = () => qNow().spots.find((s) => s.z === zone);
+      let current;
+      function init() {
+        const pool = D.signals.filter((q) => q.home === home && q.attack === attack && q.phase === phase);
+        const agents = [...new Set(pool.map((q) => q.agent))].sort();
+        if (!agents.includes(agent)) agent = "";
+        const list = pool
+          .filter((q) => !agent || agent === q.agent)
+          .sort((a, b) => before(bestSpot(b).hits) - before(bestSpot(a).hits));
+        if (!list.includes(qNow())) {
+          picked = D.signals.indexOf(list[0]);
+          zone = -1;
+        }
+        if (!sNow()) zone = bestSpot(qNow()).z;
+        return [agents, list];
+      }
+      function library(agents, list) {
+        const entries = list
+          .map((q) => {
+            const i = D.signals.indexOf(q),
+              n = before(bestSpot(q).hits),
+              d = before(q.eligible);
+            return `<button onclick="selectProfile(${i})" aria-pressed="${i === picked}" class="item ${i === picked ? "selected" : ""}">${badge(q.agent)}<span><b>${cap(q.ability)}</b><small>${esc(q.name)} · ${cap(q.agent)}</small></span><span class="qty">${pct(n, d)}${bar(n, d, i === picked ? "mint" : "blue")}</span></button>`;
+          })
+          .join("");
+        return `<section class="panel library"><div class="panelbar"><h2>Utility library</h2><span class="counter">${list.length}</span></div>
+ <div class="filter"><select aria-label="Round phase" onchange="phase=+this.value;reset()">${options(
+   phases.map((p, i) => [i, p]),
+   phase,
+ )}</select>
+ <select aria-label="Player and agent" onchange="agent=this.value;selectProfile(-1)">${options([["", home ? "All players" : "All agents"], ...agents.map((a) => [a, (home ? poolName(a) + " · " : "") + cap(a)])], agent)}</select></div>
+ <div class="rows"><div class="scroll" id="scroll">${entries}</div></div><div class="foot">Top origin · Swiss round rate</div></section>`;
+      }
+      function poolName(a) {
+        return D.signals.find((q) => q.home && q.agent === a).name;
+      }
+      function describe(q, s) {
+        const d = before(q.eligible),
+          n = before(s.hits),
+          p = s.base.plants,
+          b = q.base.plants;
+        const site = sum(p.slice(0, 3)) ? p.slice(0, 3).indexOf(Math.max(...p.slice(0, 3))) : 3,
+          goal = ["A", "B", "C", "No plant"][site];
+        const other = b[site] - p[site],
+          diff = n < d ? Math.round(100 * (p[site] / n - other / (d - n))) : null;
+        const test = last(s.hits),
+          eligible = last(q.eligible);
+        const at = Z[s.z][0],
+          name = cap(q.ability);
+        let tip;
+        if (phase === 3)
+          tip =
+            "Review the round sequence in VOD. This late cast could have come after the plant, so keep it out of opening calls.";
+        else if (n === d)
+          tip =
+            "This setup appeared in every eligible Swiss round. Keep the same look across different finishes. It cannot distinguish a site hit on its own.";
+        else if (!attack && eligible >= 6 && test === 0 && n / d > 0.28)
+          tip = `This setup disappeared in the playoff. Check the newer alignments before spending utility to clear ${at}.`;
+        else if (!attack && eligible >= 6 && test / eligible - n / d > 0.25)
+          tip = `The playoff shifted toward ${at}. Check the setup in VOD and rehearse an alternate clear before committing.`;
+        else if (n < 8 || d - n < 6)
+          tip = `Queue more examples from ${at} before changing a default. Confirm what the other team could see or hear.`;
+        else if (site === 3) tip = "No plants in this group. Check the round endings on VOD.";
+        else if (attack && diff >= 20 && home)
+          tip = `Rehearse the same ${name} from ${at}, then finish away from ${goal}. Check whether the defense rotates early.`;
+        else if (attack && diff >= 20)
+          tip = `Review the visible cue in VOD. Hold a stall for ${goal}, but wait for a second signal before rotating.`;
+        else if (!attack)
+          tip = home
+            ? `Vary the timing or cover the same lane from another angle. Check whether opponents pre-clear ${at}.`
+            : `Scout the approach to ${at} before committing. Confirm the actual landing spot in VOD.`;
+        else
+          tip =
+            "This origin alone is a weak reason to call a rotation. Look for a second cue before moving the anchor.";
+        const title = `${q.name} · ${name} / ${at}`;
+        const evidence = `${n}/${d} eligible Swiss rounds. ${site === 3 ? "No plant" : goal + " plants"} with this setup: ${p[site]}/${n}. Other rounds: ${n === d ? "none" : other + "/" + (d - n)}. Playoff repeats: ${eligible ? test + "/" + eligible : "no eligible rounds"}.`;
+        return { n, d, p, b, other, diff, goal, site, tip, at, test, eligible, title, evidence };
+      }
+      function call(tip, sub) {
+        return `<div class="call"><div class="mini mint">Scrim call</div><p>${esc(tip)}</p><small>${esc(sub)}</small></div>`;
+      }
+      function buttons() {
+        const saved = notes.some((v) => v.key === current.key);
+        return `<div class="cta"><button class="ghost" onclick="details()">${ic("chart")} Evidence</button><button class="solid" onclick="pinNote()">${ic(saved ? "done" : "plus")}${saved ? "View prep" : "Add to prep"}</button></div>`;
+      }
+      function utility() {
+        const [agents, list] = init(),
+          q = qNow(),
+          s = sNow();
+        const { n, d, p, b, other, diff, goal, site, tip, at, test, eligible, title, evidence } = describe(
+          q,
+          s,
+        );
+        current = {
+          key: "u" + picked + "-" + zone,
+          title,
+          context: cohort() + " · " + side() + " · " + phases[phase],
+          evidence,
+          tip,
+          note: "",
+        };
+        const place = [...q.spots].sort((a, b) => before(b.hits) - before(a.hits));
+        const count = hold ? last : before;
+        const marks = layer
+          ? plantMap(s)
+          : place
+              .slice()
+              .sort((a, b) => (a === s) - (b === s))
+              .map((v) =>
+                pin(
+                  v.z,
+                  count(v.hits),
+                  v === s,
+                  "setSpot(" + v.z + ")",
+                  !hold && v === s && v.focus >= 70 ? v.direction : null,
+                  count(v.hits) / (count(q.eligible) || 1),
+                ),
+              )
+              .join("");
+        const map = mapPanel(
+          "Lotus",
+          btn("Origins", "layer=0;render(true)", !layer) + btn("Plants", "layer=1;render(true)", layer),
+          marks,
+          layer ? "Site totals · " + (hold ? s.test.plants : p)[3] + " no plant" : "Rounds near origin",
+          layer
+            ? "Associations only · no routes"
+            : hold
+              ? "Playoff · same Swiss locations"
+              : s.focus >= 70
+                ? "Mean facing · no landing data"
+                : "Schematic · no landing data",
+        );
+        const c = hold ? s.test : s.base,
+          total = hold ? q.test : q.base,
+          k = hold ? test : n,
+          m = hold ? eligible : d,
+          alt = total.plants[site] - c.plants[site];
+        const delta = m > k && k ? Math.round(100 * (c.plants[site] / k - alt / (m - k))) : null;
+        const deltaText = delta == null ? "No comparison" : (delta > 0 ? "+" : "") + delta + " pp";
+        const line = hold
+          ? "Playoff check · one map, patch 13.05"
+          : (s.median < 0 ? Math.abs(s.median) + "s before barriers" : s.median + "s after barriers") +
+            " · median first cast";
+        return (
+          `<div class="layout">${library(agents, list)}${map}
+ <section class="panel insight"><div class="pad">
+ <div class="head">${badge(q.agent)}<div><div class="mini">${esc(q.name)} &nbsp;/&nbsp; ${cap(q.agent)}</div><h2>${cap(q.ability)}</h2></div></div>
+ <div class="kpi"><div class="split"><span class="mini">${hold ? "Playoff" : "Swiss"} · ${side()}</span><select aria-label="Origin" onchange="setSpot(+this.value)">${options(
+   place.map((v) => [v.z, Z[v.z][0]]),
+   zone,
+ )}</select></div>
+ <div class="pair"><div class="score">${m ? k : "—"}<span> / ${m}</span></div><span class="muted">rounds</span><b class="mint" style="margin-left:auto;font-size:21px">${pct(k, m)}</b></div><small>${line}</small></div>
+ </div><div class="graph"><div class="split"><h3>${site === 3 ? "No-plant rate" : (attack ? "" : "Enemy ") + goal + " plant rate"}</h3><span class="label mint">${deltaText}</span></div>
+ ${row("With this setup", c.plants[site], k)}${row("Other rounds", alt, m - k, "blue")}</div>
+ <section class="outcomes"><div class="mini">Plants with setup</div><div class="line">${c.plants.map((v, i) => (v ? '<div style="flex:' + v + ";background:" + colors[i] + '"></div>' : "")).join("")}</div>
+ <div class="split">${c.plants.map((v, i) => '<span style="color:' + colors[i] + '">' + ["A", "B", "C", "None"][i] + " · " + v + "</span>").join("")}</div></section>
+ ${call(tip, hold ? "Swiss recommendation · small playoff sample" : `Playoff check · ${eligible ? test + " / " + eligible + " rounds with this setup" : "no eligible rounds"}`)}
+ ${buttons()}</section></div>` + trace(s.hits, q.eligible, "Setup frequency")
+        );
+      }
+      function trace(hits, den, label) {
+        return (
+          `<section class="panel trace"><div><div class="mini">Match history</div><h3>${label}</h3>${mode === 0 ? `<button class="action" onclick="hold=!hold;render(true)">${hold ? "← Back to Swiss" : "Check playoff →"}</button>` : "<small>All five matches</small>"}</div>` +
+          G.map(
+            (g, i) =>
+              `<button onclick="matchDetail(${i})" title="Open match breakdown"><div class="mini ${i === 4 ? "amber" : ""}">${i === 4 ? "Playoff" : "Swiss"} · ${g.date.slice(5).replace("-", "/")}</div><b>${esc(g.opponent)}</b><div class="split"><span class="label">${hits[i]} / ${den[i]}</span><strong class="${i === 4 ? "amber" : "mint"}">${pct(hits[i], den[i])}</strong></div>${bar(hits[i], den[i], i === 4 ? "amber" : "mint")}</button>`,
+          ).join("") +
+          "</section>"
+        );
+      }
+      function opNow() {
+        return D.ops.find((v) => v.home === home && v.attack === attack);
+      }
+      function opDen() {
+        return G.map((g) => (home === attack ? g.att : g.rounds - g.att));
+      }
+      function operator() {
+        const o = opNow(),
+          arr = (opView ? o.contacts : o.positions).slice().sort((a, b) => b[1] - a[1]);
+        const total = sum(arr.map((a) => a[1])),
+          best = Z[arr[0][0]][0],
+          max = arr[0][1];
+        const legend = opView ? "Operator kill origins" : "Operator at barrier drop";
+        const tip = opView
+          ? "Use these kill locations to choose clips. Missed shots and time spent holding an angle are unavailable."
+          : attack
+            ? "Review the first peek after the buy. A spawn position says little about the next duel."
+            : home
+              ? `Mix a delayed peek into the ${best} setup. Check if teams are already spending early utility there.`
+              : `Test a flash or smoke before challenging ${best}. Check the first duel on VOD before calling a sniper there.`;
+        current = {
+          key: "op" + home + attack + opView,
+          title: "Operator · " + best,
+          context: cohort() + " · " + side() + " · " + legend,
+          evidence: `${o.holds}/${o.rounds} rounds with an Operator at barrier drop. ${max}/${total} ${opView ? "kills" : "carrier positions"} near ${best}.`,
+          tip,
+          note: "",
+        };
+        const map = mapPanel(
+          "Lotus",
+          btn("Barrier drop", "opView=0;render()", !opView) + btn("Kills", "opView=1;render()", opView),
+          arr
+            .map(([z, n], i) => pin(z, n, !i, null, null, n / total))
+            .reverse()
+            .join(""),
+          legend,
+          "Five matches · both patches",
+        );
+        return (
+          `<div class="layout"><section class="panel"><div class="panelbar"><h2>Operator carriers</h2>${ic("op")}</div>
+ <div class="pad"><div class="mini">At barrier drop</div>${Object.entries(o.carriers)
+   .sort((a, b) => b[1] - a[1])
+   .map(([p, n]) => row(esc(p), n, sum(Object.values(o.carriers))))
+   .join(
+     "",
+   )}<br><small>Share of player starts with an Operator. A saved weapon counts as possession.</small></div>
+ <div class="foot"><h3>${opView ? "Kill origins" : "Carrier positions"}</h3>${arr.map(([z, n]) => row(Z[z][0], n, total, "blue")).join("")}</div></section>${map}
+ <section class="panel insight"><div class="pad"><div class="head"><span class="sigil mint">${ic("op")}</span><div><div class="mini">${cohort()} / ${side()}</div><h2>Operator</h2></div></div>
+ <div class="kpi"><span class="mini">Possession at start</span><div class="pair"><div class="score">${o.holds}<span> / ${o.rounds}</span></div><span class="muted">rounds</span><b class="mint" style="margin-left:auto;font-size:21px">${pct(o.holds, o.rounds)}</b></div><small>${o.wins} of those rounds won · small sample</small></div></div>
+ <div class="graph"><h3>${opView ? "Most common kill origin" : "Most common start"}</h3>${row(best, max, total)}<br><p class="muted">${o.frags} Operator kills across all ${o.rounds} rounds, including weapons acquired after the buy.</p></div>
+ ${call(tip, "Positions are approximate. Verify on VOD.")}${buttons()}</section></div>` +
+          trace(o.usage, opDen(), "Operator starts")
+        );
+      }
+      function matchDetail(i) {
+        const g = G[i],
+          q = mode === 0 ? qNow() : null,
+          n = q ? q.eligible[i] : opDen()[i];
+        modal(
+          esc(g.opponent) + " · Lotus",
+          `<div class="mini">${g.date} UTC · ${i === 4 ? "Playoff" : "Swiss"} · Patch ${g.patch}</div><br><h3>${esc(current.context)}</h3>
+ <p>${n} eligible rounds out of ${g.rounds}. Across both teams, ${g.used} of ${g.seen} casts passed the position checks.</p>
+ ${q ? q.spots.map((v) => row(esc(Z[v.z][0]) + " · " + cap(q.ability), v.hits[i], n, v.z === zone ? "mint" : "blue")).join("") : row("Operator starts", opNow().usage[i], n)}
+ <br><small>${q ? "One round can include several origins. Only repeated Swiss locations are listed." : "Counts rounds with at least one carrier."}</small><br><br><button class="ghost" onclick="details()">See full comparison →</button>`,
+        );
+      }
+      // Match-specific VOD round numbers never enter the distributed report or browser storage.
+      let auditRows = null;
+      function parseAudit(text) {
+        const lines = text.trimEnd().split(/\r?\n/);
+        if (
+          lines.shift() !==
+          "series\tmap_number\tround\tC9_side\tplant_site\tC9_result\taccepted\ttotal\tsetup_keys"
+        )
+          throw Error();
+        if (lines.length !== sum(G.map((g) => g.rounds))) throw Error();
+        let i = 0;
+        const rows = G.map((g) => {
+          const chunk = lines.slice(i, i + g.rounds).map((l) => l.split("\t"));
+          i += g.rounds;
+          if (
+            chunk.some(
+              (r, j) =>
+                r.length !== 9 ||
+                !/^\d+$/.test(r[0]) ||
+                !/^\d+$/.test(r[1]) ||
+                Number(r[2]) !== j + 1 ||
+                !["defense", "attack"].includes(r[3]) ||
+                !["A", "B", "C", "-"].includes(r[4]) ||
+                !["W", "L"].includes(r[5]),
+            )
+          )
+            throw Error();
+          if (
+            sum(chunk.map((r) => +r[6])) !== g.used ||
+            sum(chunk.map((r) => +r[7])) !== g.seen ||
+            chunk.filter((r) => r[3] === "attack").length !== g.att
+          )
+            throw Error();
+          return chunk;
+        });
+        for (const q of D.signals)
+          for (const s of q.spots)
+            for (const [i, chunk] of rows.entries())
+              if (findRounds(q, s, chunk).length !== s.hits[i]) throw Error();
+        return rows;
+      }
+      function findRounds(q, s, chunk) {
+        const key = [q.name, q.agent, q.ability, q.phase, Z[s.z][0]].join("/");
+        return chunk.filter(
+          (r) =>
+            (r[3] === "attack") === (q.home === q.attack) && r[8].split("|").some((x) => x.trim() === key),
+        );
+      }
+      async function openAudit(file) {
+        if (!file) return;
+        try {
+          if (file.size > 3000000) throw Error();
+          auditRows = parseAudit(await file.text());
+          details();
+        } catch {
+          auditRows = null;
+          toast("Choose rounds.tsv from this report’s C++ build.");
+        }
+      }
+      function queue(q, s) {
+        if (!auditRows)
+          return `<h3>Find the rounds on VOD</h3><p>Run the engine with <code>--audit</code> and open the resulting <code>rounds.tsv</code> here. The file stays on this device.</p><input type="file" aria-label="Load local round log" accept=".tsv" onchange="openAudit(this.files[0])">`;
+        return `<div class="split"><h3>VOD queue · local only</h3><button class="action" onclick="auditRows=null;details()">Unload</button></div><table><tr><th>Opponent</th><th>Map</th><th>Rounds to review</th></tr>${auditRows
+          .map(
+            (chunk, i) =>
+              "<tr><td>" +
+              esc(G[i].opponent) +
+              "</td><td>" +
+              esc(chunk[0][1]) +
+              '</td><td style="overflow-wrap:anywhere">' +
+              (findRounds(q, s, chunk)
+                .map((r) => "R" + Number(r[2]))
+                .join(", ") || "—") +
+              "</td></tr>",
+          )
+          .join("")}</table>`;
+      }
+
+      function details() {
+        if (mode === 1) {
+          modal(
+            "Operator evidence",
+            `<h3>${esc(current.context)}</h3><p>${esc(current.evidence)}</p><table><tr><th>Map opponent</th><th>Starts</th><th>Eligible</th></tr>${G.map((g, i) => "<tr><td>" + esc(g.opponent) + "</td><td>" + opNow().usage[i] + "</td><td>" + opDen()[i] + "</td></tr>").join("")}</table><p>Starts use the inventory snapshot when barriers drop. Kill locations use the shooter’s position when an Operator kill was recorded. The two populations can differ because of pickups, drops and trades.</p>`,
+          );
+          return;
+        }
+        const q = qNow(),
+          s = sNow(),
+          { title, n, d, test, eligible, goal } = describe(q, s);
+        function split(a, b, label) {
+          const tableRow = (t, p, w) =>
+            "<tr><td>" +
+            t +
+            "</td>" +
+            p.map((n) => "<td>" + n + "</td>").join("") +
+            "<td>" +
+            w +
+            "/" +
+            sum(p) +
+            "</td></tr>";
+          return `<h3>${label}</h3><table><thead><tr><th>Rounds</th><th>A</th><th>B</th><th>C</th><th>None</th><th>Wins</th></tr></thead><tbody>${tableRow("With setup", a.plants, a.wins)}${tableRow(
+            "Other",
+            b.plants.map((n, i) => n - a.plants[i]),
+            b.wins - a.wins,
+          )}</tbody></table>`;
+        }
+        modal(
+          "Evidence · " + esc(title),
+          `<div class="mini">${esc(current.context)}</div><p>Each column shows the final plant site. Wins are for the selected side. ${goal === "No plant" ? "No plants were recorded for this group in Swiss." : "The main chart follows site " + goal + ", the most frequent Swiss plant site with this setup."}</p>
+ ${split(s.base, q.base, "Swiss · " + n + " / " + d + " with setup")}${split(s.test, q.test, "Playoff · " + (eligible ? test + " / " + eligible + " with setup" : "no eligible rounds"))}
+ <p>The playoff uses the same origin and outcome. One later map can challenge a read, but cannot establish a stable trend. Other rounds include any eligible round without this specific origin, even if the ability was used elsewhere.</p>
+ ${queue(q, s)}<br><br><button class="solid" onclick="hold=!hold;$('detail').close();render(true)">${hold ? "Show Swiss" : "Check playoff"} on map</button>`,
+        );
+      }
+      function pinNote() {
+        if (notes.some((v) => v.key === current.key)) {
+          setMode(2);
+          return;
+        }
+        notes.push({ ...current });
+        const ok = save();
+        render(true);
+        toast(ok ? "Saved to prep sheet" : "Saved for this session");
+      }
+      function sheet() {
+        return `<div class="sheet">${
+          notes.length
+            ? notes
+                .map(
+                  (
+                    v,
+                    i,
+                  ) => `<article class="panel pad"><div class="split"><div class="mini mint">${esc(v.context)}</div><button class="compact" onclick="removeNote(${i})" aria-label="Remove ${esc(v.title)}">${ic("close")}</button></div>
+ <h2>${esc(v.title)}</h2><p>${esc(v.evidence)}</p><h3>Scrim call</h3><p>${esc(v.tip)}</p>
+ <textarea aria-label="Coach notes ${i + 1}" placeholder="Add an adjustment for practice…" oninput="notes[${i}].note=this.value;save()">${esc(v.note)}</textarea></article>`,
+                )
+                .join("")
+            : `<article class="panel pad"><h2>Build a practice plan</h2><p>Choose a setup or an Operator position, then select Add to prep. You can edit notes here and print the sheet for practice.</p><button class="solid" onclick="setMode(0)">Browse utility ${ic("arrow")}</button></article>`
+        }</div>`;
+      }
+      function removeNote(i) {
+        notes.splice(i, 1);
+        save();
+        render();
+      }
+      function exportNotes() {
+        const text =
+          "CROSSREAD / LOTUS · Game Changers NA, Split 2, 2026\n\n" +
+          notes.map((v) => [v.context, v.title, v.evidence, v.tip, v.note].join("\n")).join("\n\n");
+        const link = document.createElement("a");
+        link.download = "Lotus-prep.txt";
+        link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      }
+      addEventListener("beforeprint", () =>
+        document.querySelectorAll(".sheet textarea").forEach((el) => {
+          el.style.height = "auto";
+          el.style.height = el.scrollHeight + 8 + "px";
+        }),
+      );
+      function render(keep = false) {
+        const scroll = $("scroll"),
+          pos = keep && scroll ? [scroll.scrollLeft, scroll.scrollTop] : [0, 0];
+        $("nav").innerHTML = [
+          "Utility",
+          "Operator",
+          "Prep sheet" + (notes.length ? " (" + notes.length + ")" : ""),
+        ]
+          .map((v, i) => btn(ic(["utility", "op", "prep"][i]) + v, "setMode(" + i + ")", i === mode))
+          .join("");
+        $("intro").innerHTML =
+          `<div><div class="mini mint"><i class="dot"></i>Game Changers &nbsp;/&nbsp; NA Split 2 &nbsp;/&nbsp; 2026</div>
+ <div class="pair"><h1>${mode === 2 ? "Lotus prep sheet" : "Lotus"}</h1><span class="rule"></span><span class="muted">${mode === 2 ? "Local notes" : G.length + " matches &nbsp; · &nbsp; " + sum(G.map((g) => g.rounds)) + " rounds"}</span></div></div>
+ <div class="controls">${
+   mode === 2
+     ? notes.length
+       ? '<button class="solid" onclick="exportNotes()">Export notes</button>'
+       : ""
+     : `
+ <select aria-label="Team" onchange="home=this.value==='c9';reset()">${options(
+   [
+     ["c9", "Cloud9 GC"],
+     ["opp", "Opponent pool"],
+   ],
+   home ? "c9" : "opp",
+ )}</select>
+ <div class="seg">${btn("Attack", "attack=true;reset()", attack) + btn("Defense", "attack=false;reset()", !attack)}</div>
+ ${mode === 0 ? `<div class="seg">${btn("Swiss", "hold=false;render(true)", !hold) + btn("Playoff", "hold=true;render(true)", hold)}</div>` : ""}`
+ }</div>`;
+        $("app").innerHTML = mode === 0 ? utility() : mode === 1 ? operator() : sheet();
+        if ($("scroll")) $("scroll").scrollTo(...pos);
+      }
+      render();
+    </script>
+  </body>
+</html>

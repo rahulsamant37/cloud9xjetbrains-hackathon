@@ -1,30 +1,47 @@
 cmake_minimum_required(VERSION 3.20)
-project(val_tactical_scout
-    VERSION 0.1.0
-    DESCRIPTION "Cloud9 x JetBrains Hackathon 2026 - Category 1 (VAL/GC) Tactical Scouting Engine"
-    LANGUAGES CXX
-)
-
+project(val_tactical_scout VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
-# Helpful compile commands for CLion / clangd / tooling
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+include(CTest)
+find_package(Threads REQUIRED)
+find_path(ZSTD_INCLUDE_DIR zstd.h REQUIRED)
+find_library(ZSTD_LIBRARY NAMES zstd libzstd zstd_static REQUIRED)
+find_path(JSON_INCLUDE_DIR nlohmann/json.hpp)
+if(NOT JSON_INCLUDE_DIR)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_FOUND)
+        execute_process(COMMAND "${Python3_EXECUTABLE}" -c
+            "import nlohmann_json; print(nlohmann_json.get_include())"
+            OUTPUT_VARIABLE PIP_JSON OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+        find_path(JSON_INCLUDE_DIR nlohmann/json.hpp HINTS "${PIP_JSON}")
+    endif()
+endif()
+if(NOT JSON_INCLUDE_DIR)
+    message(FATAL_ERROR "Install nlohmann-json3-dev or pip install nlohmann_json")
+endif()
 
-add_executable(val_tactical_scout
-    src/main.cpp
-)
-
-target_include_directories(val_tactical_scout
-    PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-target_compile_options(val_tactical_scout PRIVATE
-    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall -Wextra -Wpedantic>
-    $<$<CXX_COMPILER_ID:MSVC>:/W4>
-)
-
-# Enable testing when we add unit tests
-enable_testing()
+option(SCOUT_SANITIZE "Address and undefined behavior checks" OFF)
+function(scout_target name source)
+    add_executable(${name} ${source})
+    target_include_directories(${name} PRIVATE include "${JSON_INCLUDE_DIR}" "${ZSTD_INCLUDE_DIR}")
+    target_link_libraries(${name} PRIVATE "${ZSTD_LIBRARY}" Threads::Threads)
+    if(MSVC)
+        target_compile_options(${name} PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(${name} PRIVATE -Wall -Wextra -Wpedantic)
+        if(SCOUT_SANITIZE)
+            target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+            target_link_options(${name} PRIVATE -fsanitize=address,undefined)
+        endif()
+    endif()
+endfunction()
+scout_target(val_tactical_scout src/main.cpp)
+target_compile_definitions(val_tactical_scout PRIVATE SCOUT_TEMPLATE="${CMAKE_CURRENT_SOURCE_DIR}/index.html")
+if(BUILD_TESTING)
+    scout_target(scout_tests src/tests.cpp)
+    add_test(NAME scout_unit COMMAND scout_tests)
+    add_test(NAME missing_input COMMAND val_tactical_scout --data "${CMAKE_CURRENT_BINARY_DIR}/absent")
+    set_tests_properties(missing_input PROPERTIES WILL_FAIL TRUE)
+endif()

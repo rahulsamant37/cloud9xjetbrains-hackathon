@@ -36,3 +36,15 @@ Thumbs.db
 .idea/httpRequests/
 .idea/dataSources.local.xml
 .idea/caches/
+
+# Licensed GRID feeds and local, round-level diagnostics
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.duckdb
+*.sqlite
+series.csv
+meta/
+*.tsv
+CMakeUserPresets.json
