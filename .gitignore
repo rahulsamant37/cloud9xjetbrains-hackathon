@@ -1,0 +1,38 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+dist/
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# Local data (keep small samples tracked; ignore large raw GRID dumps)
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+*.tar.gz
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JetBrains IDEs:
+# Per hackathon rules, we intentionally KEEP .idea/, .junie/, and .air/
+# tracked as supporting evidence. Only ignore ephemeral/machine-local files.
+.idea/workspace.xml
+.idea/shelf/
+.idea/tasks.xml
+.idea/httpRequests/
+.idea/dataSources.local.xml
+.idea/caches/
