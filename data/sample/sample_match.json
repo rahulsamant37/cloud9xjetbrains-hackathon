@@ -1,0 +1,30 @@
+{
+  "match_id": "sample-001",
+  "map": "Ascent",
+  "note": "Synthetic placeholder fixture for local development. Replace schema once official GRID data is downloaded.",
+  "rounds": [
+    {
+      "round_number": 1,
+      "attack_side": "Team A",
+      "events": [
+        {
+          "type": "ability_used",
+          "time_ms": 14500,
+          "player": "player_1",
+          "agent": "Omen",
+          "ability": "Dark Cover",
+          "position": { "x": 1240.0, "y": -820.0 }
+        },
+        {
+          "type": "operator_shot",
+          "time_ms": 22300,
+          "player": "player_2",
+          "agent": "Jett",
+          "weapon": "Operator",
+          "position": { "x": 640.0, "y": 410.0 },
+          "hit": true
+        }
+      ]
+    }
+  ]
+}
